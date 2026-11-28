@@ -3,7 +3,7 @@
 ## Team
 | Name | Roll No. | Contribution |
 |---|---|---|
-| Saumya Singh | 24AI10006 | Built the baseline for the full pipeline: corpus loading, retrieval with reranking, NLI-based verification, and evaluation and run scripts. |
+| Saumya Singh | 24AI10006 | Built the baseline for the full pipeline and implemented its retrieval stack: corpus loader, BM25 (bm25s) and dense (bge-small) retrieval fused with RRF, and MiniLM cross-encoder reranking, producing the evidence files for train, dev and test. |
 | Ishika Pajankar | 24AI10028 |  |
 | Durva Daga | 24AI10025 |  |
 | Abhishek Kumar | 24AI10007 |  |
