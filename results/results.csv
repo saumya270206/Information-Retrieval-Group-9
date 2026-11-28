@@ -1,0 +1,7 @@
+tag,evidence,top_k,dev_f1_raw,dev_f1_tuned,bias
+tfidf_lr_none,none,5,0.5172,,
+tfidf_lr_rerank,rerank,5,0.518,,
+final,rerank,5,0.5717,0.58,"[0.0, -0.4, -0.3]"
+deberta_none,none,5,0.5762,0.5812,"[0.0, 0.1, 0.3]"
+deberta_bm25,bm25,5,0.5661,0.571,"[0.0, 0.0, 0.5]"
+deberta_hybrid,hybrid,5,0.5583,0.5613,"[0.0, -0.2, -0.2]"
