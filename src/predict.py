@@ -39,7 +39,7 @@ def main():
     a = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(a.model_dir)
-    model = AutoModelForSequenceClassification.from_pretrained(a.model_dir).to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(a.model_dir).float().to(device)
     lmap = json.load(open(f"{a.model_dir}/label_map.json")); order = [lmap[l] for l in LABELS]
 
     va = load_claims(a.data_dir, "val"); vc = [x["claim"] for x in va]

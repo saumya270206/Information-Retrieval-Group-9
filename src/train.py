@@ -11,7 +11,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_dir", default="data")
     ap.add_argument("--evid_dir", default="data/retrieved")
-    ap.add_argument("--evidence", default="rerank", choices=["none", "bm25", "hybrid", "rerank"])
+    ap.add_argument("--evidence", default="rerank")
     ap.add_argument("--top_k", type=int, default=5)
     ap.add_argument("--model", default="MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli")
     ap.add_argument("--out", default=None)
@@ -35,7 +35,7 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(a.model)
     model = AutoModelForSequenceClassification.from_pretrained(
-        a.model, num_labels=3, ignore_mismatched_sizes=True).to(device)
+        a.model, num_labels=3, ignore_mismatched_sizes=True).float().to(device)
     lmap = get_label_map(model.config.label2id)       # our label -> head column
     order = [lmap[l] for l in LABELS]                  # head columns in canonical order
     print("label map:", lmap)
@@ -58,7 +58,7 @@ def main():
     steps = (len(loader) // a.accum) * a.epochs
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
     sch = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
-    scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
 
     best = -1
     for ep in range(a.epochs):
