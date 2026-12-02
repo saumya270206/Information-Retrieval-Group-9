@@ -1,0 +1,19 @@
+{
+ "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "system": "RA",
+ "k": 3,
+ "max_len": 256,
+ "splits": {
+  "train": {
+   "file": "nli_features_train_RA_top3.csv",
+   "n_claims": 9935,
+   "n_pairs": 29805,
+   "claims_without_evidence": 0
+  }
+ },
+ "id2label_from_config": {
+  "0": "entailment",
+  "1": "neutral",
+  "2": "contradiction"
+ }
+}

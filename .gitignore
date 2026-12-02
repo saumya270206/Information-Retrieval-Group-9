@@ -3,3 +3,5 @@ checkpoints/
 !data/.gitkeep
 __pycache__/
 *.pyc
+member3/results/audit_key.csv
+member3/results/numeric_alignment_audit.csv
