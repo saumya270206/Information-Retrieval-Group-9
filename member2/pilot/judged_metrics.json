@@ -1,0 +1,192 @@
+{
+ "n_labeled": 0,
+ "label_counts": {},
+ "metrics": [
+  {
+   "group": "ALL",
+   "system": "BM25",
+   "n_claims": 40,
+   "mrr": 0.0,
+   "mrr_n": 40,
+   "judged5": 0.0,
+   "judged5_n": 40
+  },
+  {
+   "group": "ALL",
+   "system": "HYBRID",
+   "n_claims": 40,
+   "mrr": 0.0,
+   "mrr_n": 40,
+   "judged5": 0.0,
+   "judged5_n": 40
+  },
+  {
+   "group": "ALL",
+   "system": "RA",
+   "n_claims": 40,
+   "mrr": 0.0,
+   "mrr_n": 40,
+   "judged5": 0.0,
+   "judged5_n": 40
+  },
+  {
+   "group": "ALL",
+   "system": "v2l4",
+   "n_claims": 40,
+   "mrr": 0.0,
+   "mrr_n": 40,
+   "judged5": 0.0,
+   "judged5_n": 40
+  },
+  {
+   "group": "True",
+   "system": "BM25",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "True",
+   "system": "HYBRID",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "True",
+   "system": "RA",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "True",
+   "system": "v2l4",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "False",
+   "system": "BM25",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "False",
+   "system": "HYBRID",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "False",
+   "system": "RA",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "False",
+   "system": "v2l4",
+   "n_claims": 13,
+   "mrr": 0.0,
+   "mrr_n": 13,
+   "judged5": 0.0,
+   "judged5_n": 13
+  },
+  {
+   "group": "Conflicting",
+   "system": "BM25",
+   "n_claims": 14,
+   "mrr": 0.0,
+   "mrr_n": 14,
+   "judged5": 0.0,
+   "judged5_n": 14
+  },
+  {
+   "group": "Conflicting",
+   "system": "HYBRID",
+   "n_claims": 14,
+   "mrr": 0.0,
+   "mrr_n": 14,
+   "judged5": 0.0,
+   "judged5_n": 14
+  },
+  {
+   "group": "Conflicting",
+   "system": "RA",
+   "n_claims": 14,
+   "mrr": 0.0,
+   "mrr_n": 14,
+   "judged5": 0.0,
+   "judged5_n": 14
+  },
+  {
+   "group": "Conflicting",
+   "system": "v2l4",
+   "n_claims": 14,
+   "mrr": 0.0,
+   "mrr_n": 14,
+   "judged5": 0.0,
+   "judged5_n": 14
+  }
+ ],
+ "numeric_boost_check_RA_vs_v2l4": {
+  "ALL": {
+   "REFUTES_in_RA_only": 0,
+   "REFUTES_in_v2l4_only": 0,
+   "REFUTES_in_both": 0,
+   "claims_losing_all_refutes_under_v2l4": 0,
+   "claims_gaining_first_refute_under_v2l4": 0,
+   "SUPPORTS_in_RA_only": 0,
+   "SUPPORTS_in_v2l4_only": 0,
+   "SUPPORTS_in_both": 0
+  },
+  "True": {
+   "REFUTES_in_RA_only": 0,
+   "REFUTES_in_v2l4_only": 0,
+   "REFUTES_in_both": 0,
+   "claims_losing_all_refutes_under_v2l4": 0,
+   "claims_gaining_first_refute_under_v2l4": 0,
+   "SUPPORTS_in_RA_only": 0,
+   "SUPPORTS_in_v2l4_only": 0,
+   "SUPPORTS_in_both": 0
+  },
+  "False": {
+   "REFUTES_in_RA_only": 0,
+   "REFUTES_in_v2l4_only": 0,
+   "REFUTES_in_both": 0,
+   "claims_losing_all_refutes_under_v2l4": 0,
+   "claims_gaining_first_refute_under_v2l4": 0,
+   "SUPPORTS_in_RA_only": 0,
+   "SUPPORTS_in_v2l4_only": 0,
+   "SUPPORTS_in_both": 0
+  },
+  "Conflicting": {
+   "REFUTES_in_RA_only": 0,
+   "REFUTES_in_v2l4_only": 0,
+   "REFUTES_in_both": 0,
+   "claims_losing_all_refutes_under_v2l4": 0,
+   "claims_gaining_first_refute_under_v2l4": 0,
+   "SUPPORTS_in_RA_only": 0,
+   "SUPPORTS_in_v2l4_only": 0,
+   "SUPPORTS_in_both": 0
+  }
+ }
+}
