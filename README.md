@@ -7,7 +7,7 @@
 | Ishika Pajankar | 24AI10028 | |
 | Durva Daga | 24AI10025 | |
 | Abhishek Kumar | 24AI10007 | |
-| Prerona Majhi | 24AI10003 | |
+| Prerona Majhi | 24AI10003 | Neural verification: DeBERTa V1/V2 comparison, claim-only ablation, evidence-shuffling control and paired group-bootstrap evaluation. |
 
 ## 1. Introduction
 Given a claim containing numbers or dates, the system retrieves evidence from a 426,740-snippet corpus and labels the
@@ -173,3 +173,71 @@ python -m src.proxy_eval --split val --modes v2l4_numdedup v2sq_numdedup
 ```
 `bash scripts/run_all.sh` runs the baseline pipeline. Out of memory: add `--bs 4 --accum 8` or `--max_len 256`.
 `test_predictions.csv` in this repository comes from the baseline system.
+
+## 6. Neural Verification (Member 4)
+
+### 6.1 Experimental setup
+
+We evaluated whether a neural verifier benefits from retrieved evidence and whether
+its predictions are sensitive to evidence quality.
+
+- **V1:** `microsoft/deberta-v3-base`.
+- **V2:** `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`.
+- **Evidence condition:** top-3 retrieved passages (`k=3`).
+- **Claim-only condition:** no evidence passages (`k=0`).
+- **Training data:** `train_fit` only.
+- **Evaluation data:** `train_holdout` (1,419 claims).
+- **Seed:** 42; one training epoch per experiment.
+- **Labels:** True, Conflicting, False.
+- The claim `doc` and `url` fields were not used as evidence.
+
+### 6.2 Results
+
+| Model | Condition | Macro-F1 | Accuracy |
+|---|---|---:|---:|
+| V1 | Claim-only | 0.4262 | 0.6399 |
+| V1 | Evidence (top-3) | 0.4210 | 0.6420 |
+| V2 | Claim-only | 0.5208 | 0.6512 |
+| V2 | Evidence (top-3) | **0.5361** | 0.6483 |
+| V2 | Shuffled evidence | 0.3624 | 0.6018 |
+
+### 6.3 Statistical comparison
+
+Paired group bootstrap evaluation used 10,000 resamples and a 95% confidence
+interval, following the shared team evaluation protocol.
+
+| Comparison (challenger − baseline) | Macro-F1 difference | 95% CI | Decision |
+|---|---:|---:|---|
+| V2 evidence vs V1 evidence | +0.1151 | [0.0848, 0.1441] | V2 selected |
+| V2 evidence vs V2 claim-only | +0.0153 | [-0.0192, 0.0482] | Statistically tied; simpler claim-only baseline retained |
+
+The V2 vs V1 improvement is supported by a confidence interval that excludes zero.
+The V2 evidence vs claim-only comparison is statistically tied under the team's
+selection rule because the confidence interval includes zero.
+
+### 6.4 Evidence-shuffling control
+
+We shuffled the evidence passages across claims without retraining V2. Macro-F1
+fell from 0.5361 with original evidence to 0.3624 with shuffled evidence
+(a decrease of approximately 0.1737). This diagnostic suggests that predictions
+are sensitive to the supplied evidence, although it does not by itself establish
+causal evidence use.
+
+### 6.5 Implementation and artifacts
+
+Member 4 implementation:
+
+- `src/train_verifier.py` — V1/V2 verifier training.
+- `src/train_claim_only.py` — claim-only training wrapper.
+- `src/run_evidence_controls.py` — evidence-shuffling control.
+- `outputs/neural_verification/` — holdout logits, experiment summaries,
+  comparison CSV, bootstrap results and final summary.
+
+### 6.6 Limitations
+
+These experiments used one seed (42) and one training epoch per condition.
+The evaluation was performed on the train-holdout split, not the official test set.
+Although the bootstrap used 10,000 group resamples, this does not replace
+experiments across multiple independent training seeds. The results should
+therefore be treated as controlled preliminary comparisons, not official
+test-set performance.
