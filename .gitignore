@@ -1,5 +1,4 @@
 cache/
-checkpoints/
 !data/.gitkeep
 __pycache__/
 *.pyc
