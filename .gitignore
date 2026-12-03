@@ -10,3 +10,7 @@ member3/results/numeric_alignment_audit.csv
 .DS_Store
 member2/evidence_export/*.json
 !member2/evidence_export/retrieval_manifest.json
+member2/pilot_100/pool_key.json
+member2/pilot_100_r1/pool_key.json
+member2/pilot_r1/pool_key.json
+member2/pilot_100/annotation_sheet_B.csv
