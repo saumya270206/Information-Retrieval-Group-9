@@ -49,16 +49,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", default="member2/pilot/pool_key.json")
     ap.add_argument("--sheet_a", default="member2/pilot/annotation_sheet_A.csv")
+    ap.add_argument("--more", nargs="*", default=[], help="extra labelled sheets (e.g. from m2_extend_pool)")
     ap.add_argument("--sheet_b", default=None)
     ap.add_argument("--final", default=None)
     ap.add_argument("--out_dir", default="member2/pilot")
     a = ap.parse_args()
     key = json.load(open(a.key, encoding="utf-8"))
     la = read_labels(a.sheet_a)
+    for extra in a.more:
+        la.update(read_labels(extra))
     lb = read_labels(a.sheet_b) if a.sheet_b else {}
-    labels = read_labels(a.final) if a.final else dict(la)
+    labels = dict(la)
+    if a.final:
+        labels.update(read_labels(a.final))   # adjudicated labels override
     systems, K = list(key["systems"]), key["k"]
 
+    if not labels:
+        raise SystemExit("No valid labels found in the sheet(s): fill the `label` column first.")
     res = {"n_labeled": len(labels), "label_counts": dict(Counter(labels.values()))}
     if lb:
         kap, n = cohen_kappa(la, lb)
