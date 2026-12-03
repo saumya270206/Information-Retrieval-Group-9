@@ -5,7 +5,7 @@
 |---|---|---|
 | T1 export + manifest + integrity | **DONE on real data** (2026-12-02): 426,740 passages; train/val/test = 9,935/3,084/3,656 claims; all integrity checks OK | `src/m2_common.py`, `src/m2_export.py`, `member2/evidence_export/` |
 | T1 repro re-run (GPU) | pending (needs GPU + `cache/`, which is not in the repo) | `src/m2_repro_check.py` |
-| T2 pilot pool + blind sheets | DONE (40 val claims, 426 passages, labelled by Claude, LLM-assisted) | `src/m2_pool.py` |
+| T2 pilot pool + blind sheets | DONE (40 val claims, 426 passages, LLM-assisted labelling) | `src/m2_pool.py` |
 | T2 judged metrics + numeric-boost check | DONE on pilot (see results below); human spot-check pending | `src/m2_judged_metrics.py`, `src/m2_spotcheck.py` |
 | T3 R1 query-group fusion | code ready (GPU) | `src/m2_r1_queryfusion.py`, `src/m2_extend_pool.py` |
 | T3 R2, R3, R4 | pending | |
