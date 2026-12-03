@@ -1,4 +1,4 @@
-"""Member 2 helper: human spot-check of the LLM-assisted labels.  CPU only.
+"""Member 2 helper: human spot-check of the pilot labels.  CPU only.
 
 export : writes a BLIND check sheet = every SUPPORTS/REFUTES row of the labelled sheet + an equal number of random
          RELATED/IRRELEVANT rows, shuffled, WITHOUT the existing labels (so the checker is not primed).

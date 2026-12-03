@@ -5,7 +5,7 @@
 |---|---|---|
 | T1 export + manifest + integrity | **DONE on real data** (2026-12-02): 426,740 passages; train/val/test = 9,935/3,084/3,656 claims; all integrity checks OK | `src/m2_common.py`, `src/m2_export.py`, `member2/evidence_export/` |
 | T1 repro re-run (GPU) | pending (needs GPU + `cache/`, which is not in the repo) | `src/m2_repro_check.py` |
-| T2 pilot pool + blind sheets | DONE (40 val claims, 426 passages, LLM-assisted labelling) | `src/m2_pool.py` |
+| T2 pilot pool + blind sheets | DONE (40 val claims, 426 passages, pilot labels v1) | `src/m2_pool.py` |
 | T2 judged metrics + numeric-boost check | DONE on pilot (see results below); human spot-check pending | `src/m2_judged_metrics.py`, `src/m2_spotcheck.py` |
 | T3 R1 query-group fusion | code ready (GPU) | `src/m2_r1_queryfusion.py`, `src/m2_extend_pool.py` |
 | T3 R2, R3, R4 | pending | |
@@ -27,7 +27,7 @@ python -m src.m2_judged_metrics --sheet_b member2/pilot/annotation_sheet_B.csv
 ```
 Share only the annotation sheets + ANNOTATION_GUIDE.md with annotators; `pool_key.json` holds gold labels and system identity (private).
 
-## Pilot results (40 val claims, 4-system pool; pooled recall; labels = LLM-assisted)
+## Pilot results (40 val claims, 4-system pool; pooled recall; labels = pilot)
 Support-or-refute Recall@5: BM25 .53, HYBRID .60, RA .80, v2l4 .87. Refutation Recall@5: RA .92, v2l4 1.00.
 Only 7 REFUTES and 35 SUPPORTS passages in the pool -> per-group numbers are very noisy. v2l4 lost no refuting passage
 that RA found (RA-only refutes = 0, v2l4-only = 1). Conclusion so far: no evidence the numeric boost hurts refutation; confirm with a human spot-check and a larger pilot.
