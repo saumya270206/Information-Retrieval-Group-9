@@ -1,0 +1,66 @@
+{
+ "seed": 20261202,
+ "method": "StratifiedGroupKFold(label; groups=group_id)",
+ "dev_a": {
+  "n_claims": 2004,
+  "n_groups": 1977,
+  "label_frac": {
+   "False": 0.5823,
+   "Conflicting": 0.2181,
+   "True": 0.1996
+  },
+  "taxonomy_frac": {
+   "statistical": 0.4596,
+   "temporal": 0.2685,
+   "interval": 0.1532,
+   "comparison": 0.1188
+  }
+ },
+ "dev_b": {
+  "n_claims": 1080,
+  "n_groups": 1066,
+  "label_frac": {
+   "False": 0.5815,
+   "Conflicting": 0.2176,
+   "True": 0.2009
+  },
+  "taxonomy_frac": {
+   "statistical": 0.4731,
+   "temporal": 0.2833,
+   "interval": 0.15,
+   "comparison": 0.0935
+  }
+ },
+ "train_fit": {
+  "n_claims": 8516,
+  "n_groups": 8283,
+  "label_frac": {
+   "False": 0.5808,
+   "Conflicting": 0.2356,
+   "True": 0.1837
+  },
+  "taxonomy_frac": {
+   "statistical": 0.4691,
+   "temporal": 0.2678,
+   "interval": 0.1571,
+   "comparison": 0.1059
+  }
+ },
+ "train_holdout": {
+  "n_claims": 1419,
+  "n_groups": 1375,
+  "label_frac": {
+   "False": 0.5807,
+   "Conflicting": 0.2361,
+   "True": 0.1832
+  },
+  "taxonomy_frac": {
+   "statistical": 0.4686,
+   "temporal": 0.2833,
+   "interval": 0.1431,
+   "comparison": 0.105
+  }
+ },
+ "group_leak_train_fit_vs_train_holdout": 0,
+ "group_leak_dev_a_vs_dev_b": 0
+}

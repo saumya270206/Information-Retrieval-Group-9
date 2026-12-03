@@ -1,0 +1,41 @@
+{
+ "n_double_annotated": 106,
+ "n_claims_double_annotated": 10,
+ "share_of_sheet_A": 0.249,
+ "percent_agreement": 0.9245,
+ "cohen_kappa_4class": 0.8286,
+ "cohen_kappa_verdict_vs_other": 0.6521,
+ "confusion_A_rows_B_cols": {
+  "SUPPORTS": {
+   "SUPPORTS": 2,
+   "REFUTES": 0,
+   "RELATED": 2,
+   "IRRELEVANT": 0
+  },
+  "REFUTES": {
+   "SUPPORTS": 0,
+   "REFUTES": 1,
+   "RELATED": 0,
+   "IRRELEVANT": 0
+  },
+  "RELATED": {
+   "SUPPORTS": 0,
+   "REFUTES": 0,
+   "RELATED": 71,
+   "IRRELEVANT": 3
+  },
+  "IRRELEVANT": {
+   "SUPPORTS": 0,
+   "REFUTES": 1,
+   "RELATED": 2,
+   "IRRELEVANT": 24
+  }
+ },
+ "n_disagreements": 8,
+ "unlabelled_A": 0,
+ "unlabelled_B": 0,
+ "invalid_A": [],
+ "invalid_B": [],
+ "B_rows_not_in_A": [],
+ "interpretation": "kappa >= 0.6: acceptable (substantial); proceed to adjudicate and expand"
+}
