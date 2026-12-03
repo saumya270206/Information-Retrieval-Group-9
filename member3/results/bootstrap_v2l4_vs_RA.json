@@ -1,0 +1,10 @@
+﻿{
+ "comparison": "EXP-007 (v2l4) vs EXP-003 (R-A baseline)",
+ "split": "official dev, n=3084, group-resampled (3043 groups)",
+ "macroF1_A": 0.5835, "macroF1_B": 0.5800,
+ "diff_A_minus_B": 0.0034,
+ "ci95": [-0.0126, 0.0196],
+ "half_width": 0.0161,
+ "n_resamples": 10000,
+ "decision": "tied, keep R-A"
+}

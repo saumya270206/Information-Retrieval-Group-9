@@ -3,4 +3,10 @@ checkpoints/
 !data/.gitkeep
 __pycache__/
 *.pyc
-.venv/
+member3/results/audit_key.csv
+member3/results/numeric_alignment_audit.csv
+member3/results/audit_key.csv
+member3/results/numeric_alignment_audit.csv
+.DS_Store
+member2/evidence_export/*.json
+!member2/evidence_export/retrieval_manifest.json
