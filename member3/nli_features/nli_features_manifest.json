@@ -9,11 +9,18 @@
    "n_claims": 9935,
    "n_pairs": 29805,
    "claims_without_evidence": 0
+  },
+  "val": {
+   "file": "nli_features_val_RA_top3.csv",
+   "n_claims": 3084,
+   "n_pairs": 9252,
+   "claims_without_evidence": 0
   }
  },
  "id2label_from_config": {
   "0": "entailment",
   "1": "neutral",
   "2": "contradiction"
- }
+ },
+ "note": "val entry added after the fact from nli_features_val_RA_top3.csv (3084 claims x 3 passages); test not extracted"
 }

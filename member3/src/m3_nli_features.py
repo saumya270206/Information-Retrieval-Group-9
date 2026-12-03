@@ -84,7 +84,14 @@ def main():
     from src.common import load_corpus
     from m3_common import load_claims
     ids, texts = load_corpus(a.corpus_dir); corpus = dict(zip(ids, texts))
-    os.makedirs(a.out_dir, exist_ok=True); manifest = {"model": a.model, "system": a.system, "k": a.k, "max_len": a.max_len, "splits": {}}
+    os.makedirs(a.out_dir, exist_ok=True)
+    mpath = os.path.join(a.out_dir, "nli_features_manifest.json")
+    manifest = {"model": a.model, "system": a.system, "k": a.k, "max_len": a.max_len, "splits": {}}
+    if os.path.exists(mpath):   # merge, don't overwrite: train and val may be run in separate sessions
+        old = json.load(open(mpath))
+        same = all(old.get(k) == manifest[k] for k in ("model", "system", "k", "max_len"))
+        if same: manifest["splits"] = old.get("splits", {}); manifest["id2label_from_config"] = old.get("id2label_from_config")
+        else: print("WARNING: existing manifest has different model/system/k/max_len; starting a fresh manifest")
     for sp in a.splits:
         claims = load_claims(a.data_dir, sp); text = {c["claim_id"]: c["claim"] for c in claims}
         ev = pd.read_csv(os.path.join(a.evid_dir, f"evidence_{sp}_{a.system}_top{a.k}.csv"), dtype={"passage_id": str})
@@ -98,7 +105,7 @@ def main():
                                   "claims_without_evidence": int((feats.n_passages == 0).sum())}
         manifest["id2label_from_config"] = {str(k): v for k, v in id2label.items()}
         print(sp, manifest["splits"][sp])
-    json.dump(manifest, open(os.path.join(a.out_dir, "nli_features_manifest.json"), "w"), indent=1)
+    json.dump(manifest, open(mpath, "w"), indent=1)
 
 
 if __name__ == "__main__":
