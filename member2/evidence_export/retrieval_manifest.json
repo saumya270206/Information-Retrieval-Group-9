@@ -57,7 +57,19 @@
   },
   "cache": {
     "dir": "cache",
-    "files": []
+    "files": [
+      {
+        "file": "dense_BAAI_bge-small-en-v1.5.npy",
+        "shape": [
+          426740,
+          384
+        ],
+        "dtype": "float16",
+        "rows_match_corpus": true,
+        "sha256": "038f9304abf468e9a0a08b0d84180231d69079582cf1e39defe53be146d4f884",
+        "note": "built on Kaggle GPU during the re-run; fp16 GPU encoding, so the hash may differ on other hardware"
+      }
+    ]
   },
   "corpus": {
     "dir": "data/evidence_corpus",
@@ -403,9 +415,13 @@
   ],
   "all_integrity_checks_ok": true,
   "reproduction_check": {
-    "done": false,
-    "reason": "full-split retrieval re-run needs a GPU and the dense cache, which is not in the repository",
-    "partial_evidence": "the reranker run on 50 val claims reproduced the existing rerank top-5 lists on 50/50 claims; the claim-only control of the query-fusion run reproduced them on 40/40"
+    "done": true,
+    "all_reproduced": true,
+    "n_files_compared": 18,
+    "min_identical_list_rate": 1.0,
+    "criterion": "at least 99.5% of top-5 id lists identical",
+    "environment": "Kaggle GPU (cuda); dense index built fresh in that session, not taken from the original cache",
+    "details_file": "member2/repro_check.json"
   },
-  "cache_fingerprint": null
+  "cache_fingerprint": "038f9304abf468e9a0a08b0d84180231d69079582cf1e39defe53be146d4f884"
 }
