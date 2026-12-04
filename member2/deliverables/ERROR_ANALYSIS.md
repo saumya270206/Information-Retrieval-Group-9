@@ -17,7 +17,7 @@ Reading: the reranker removes some decisive passages and promotes others; on thi
 - Decisive passages only in R-A top-5: 13 (4 refuting). Only in v2l4: 3 (1 refuting). In both: 54.
 - Claims where R-A finds more: 9; v2l4 finds more: 2 (post hoc exact two-sided sign test p about 0.065).
 - Of the 13, 8 are in True claims (v2l4-only: 1).
-The direction is consistent across the 40-claim and 100-claim pilots only for part of the metrics (the 40-claim pilot, labelled separately, pointed the other way), so the loss is suggestive and not established.
+The separately labelled 40-claim pilot pointed the other way (v2l4 above R-A), so the two pilots disagree on the sign and the loss is suggestive, not established.
 
 ## 4. Other experiments
 - R1 (query-group fusion): 1:1 weighting and best-rank aggregation do not separate from R-A; on the 50-claim subset R1best_ce is identical to R-A.
