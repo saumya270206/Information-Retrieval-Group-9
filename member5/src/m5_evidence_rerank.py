@@ -11,7 +11,7 @@ logit, about the typical gap between adjacent top-5 passages); other weights are
 
   score(p) = CE(p) + W * [p aligns (MATCH or CONFLICT) with a claim quantity]  + W/2 * [claim year in p]
 
-Labels are the pilot-100 judged labels (LLM-assisted, partly double-annotated, see member2/SUMMARY.md).
+Labels are Member 2's pilot-100 judged labels (README Section 5, member2/SUMMARY.md).
 
   python member5/src/m5_evidence_rerank.py
 """
@@ -109,7 +109,7 @@ def main():
            "claims_with_changed_top3_at_W_primary": n_changed,
            "label_counts_RA_top5": {l: sum(r["labels_top5"].count(l) for r in rows)
                                     for l in ("SUPPORTS", "REFUTES", "RELATED", "IRRELEVANT")},
-           "summary": summary, "note": "labels are LLM-assisted pilot labels; bootstrap over claims"}
+           "summary": summary, "note": "labels: Member 2 pilot-100 judged sheets; bootstrap over claims"}
     json.dump(res, open(OUT, "w"), indent=2)
     print(json.dumps({k: v for k, v in res.items() if k != "summary"}, indent=1))
     for s, v in summary.items():
