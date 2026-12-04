@@ -61,3 +61,10 @@ python -m src.m2_report --metrics member2/pilot_100_r3/judged_metrics.json --inc
 * Report paragraphs: member2/deliverables/REPORT_TEXT.md
 * A teammate pushed src/m2_r2_numeric_bm25.py (R2, uses their canonical numeric tokens). Not yet run. R4 not triggered.
 * Remaining: run R2 on Kaggle, judge its new passages, final deliverables and manifest, retrieval error analysis.
+
+## Status update (R2 done, deliverables built)
+* R2 (50 claims): R2ce vs RA identical judged metrics (8/50 lists differ); R2bm25 vs BM25 supref +0.026 [-0.035, +0.120], refutation -0.028 [-0.091, 0.000]; 41 new passages, none supporting or refuting. R-A kept.
+* R-B: no candidate ships. HYBRID (all tables) and R1best_ce (100-claim table) are nominal wins, not distinguishable from R-A.
+* Error analysis: member2/deliverables/ERROR_ANALYSIS.md. 63 of 100 claims have no decisive passage in any judged top-5 (coverage limit). HYBRID vs RA: 29 vs 20 decisive passages only in one system, claims 11 vs 8. v2l4 vs RA: 3 vs 13, claims 2 vs 9.
+* Combined deliverables: member2/deliverables/retrieval_experiments.csv and retrieval_metrics.json (separate tables: pilot100, subset50, subset50_alt_labelling), built by src/m2_final_deliverables.py.
+* Not done: full-split retrieval reproduction re-run (Task 1), cache fingerprint in the manifest. Partial reproduction evidence only: MiniLM reproduces R-A on 50/50 claims and the R1 claim control reproduces it on 40/40.
