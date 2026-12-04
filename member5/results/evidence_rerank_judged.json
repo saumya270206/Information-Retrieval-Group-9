@@ -1,0 +1,207 @@
+{
+  "n_claims": 100,
+  "unjudged_in_RA_top5": 0,
+  "W_primary": 1.0,
+  "claims_with_changed_top3_at_W_primary": 17,
+  "label_counts_RA_top5": {
+    "SUPPORTS": 42,
+    "REFUTES": 25,
+    "RELATED": 245,
+    "IRRELEVANT": 188
+  },
+  "summary": {
+    "RA": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.48,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.24566666666666667
+    },
+    "RA+align_w0.25": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.48,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.24066666666666667,
+      "vs_RA": {
+        "supref_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "supref_n3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "refute_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr5": {
+          "diff": -0.005,
+          "ci95": [
+            -0.015,
+            0.0
+          ]
+        }
+      }
+    },
+    "RA+align_w0.5": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.47,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.24066666666666667,
+      "vs_RA": {
+        "supref_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "supref_n3": {
+          "diff": -0.01,
+          "ci95": [
+            -0.03,
+            0.0
+          ]
+        },
+        "refute_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr5": {
+          "diff": -0.005,
+          "ci95": [
+            -0.015,
+            0.0
+          ]
+        }
+      }
+    },
+    "RA+align_w1.0": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.47,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.239,
+      "vs_RA": {
+        "supref_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "supref_n3": {
+          "diff": -0.01,
+          "ci95": [
+            -0.03,
+            0.0
+          ]
+        },
+        "refute_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr5": {
+          "diff": -0.006666666666666667,
+          "ci95": [
+            -0.02,
+            0.0
+          ]
+        }
+      }
+    },
+    "RA+align_w2.0": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.46,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.23399999999999999,
+      "vs_RA": {
+        "supref_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "supref_n3": {
+          "diff": -0.02,
+          "ci95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "refute_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr5": {
+          "diff": -0.011666666666666667,
+          "ci95": [
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    },
+    "RA+align_w4.0": {
+      "supref_hit3": 0.27,
+      "supref_n3": 0.46,
+      "refute_hit3": 0.12,
+      "support_hit3": 0.16,
+      "mrr5": 0.23399999999999999,
+      "vs_RA": {
+        "supref_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "supref_n3": {
+          "diff": -0.02,
+          "ci95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "refute_hit3": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr5": {
+          "diff": -0.011666666666666667,
+          "ci95": [
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "note": "labels: Member 2 pilot-100 judged sheets; bootstrap over claims"
+}

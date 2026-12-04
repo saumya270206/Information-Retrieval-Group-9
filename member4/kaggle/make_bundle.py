@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, "member4", "kaggle", "ir_g9_verifier_bundle.zip")
 KEEP = ("claim", "label", "taxonomy_label")
 FILES = ["data/retrieved/train_rerank.json", "data/retrieved/val_rerank.json", "data/retrieved/test_rerank.json",
          "data/test_set_english_claim.json", "member3/src/m3_common.py", "src/train_verifier.py",
-         "member4/src/m4_final_runs.py", "member4/kaggle/run_all.sh"] + \
+         "member4/src/m4_final_runs.py", "member4/kaggle/run_all.sh", "member4/kaggle/run_v2.sh"] + \
         [f"member3/splits/{f}" for f in os.listdir(os.path.join(ROOT, "member3", "splits"))]
 
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:

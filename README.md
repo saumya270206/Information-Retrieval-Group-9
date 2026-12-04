@@ -5,7 +5,7 @@
 |---|---|---|
 | Saumya Singh | 24AI10006 | Built the baseline for the full pipeline and implemented its retrieval stack (corpus loader, BM25 + dense retrieval with RRF fusion, cross-encoder reranking, evidence files for train/dev/test), then improved retrieval with number-aware reranking, near-duplicate removal and a proxy MRR metric, and evaluated sub-question queries. |
 | Ishika Pajankar | 24AI10028 | |
-| Durva Daga | 24AI10025 | Built the numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; ran the Kaggle verifier training, the Dev-B and test evaluation, retrieval experiments R2/R3 |
+| Durva Daga | 24AI10025 | Built the numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; ran the Kaggle verifier training, the Dev-B and test evaluation, retrieval experiments R2/R3. After the system was frozen, ran a pre-registered post-freeze study (Section 3.3b): evidence-aware numerical fusion (evidence × numeric interactions, confidence gating, alignment-quality features, a-priori feature selection, LR vs LightGBM), calibration and ensembling (mean logits vs mean probabilities, seed stacking), alignment-aware evidence reranking judged on the 100-claim pool, and a claim-style error analysis that traces the dev-to-test drop to PolitiFact claim style. None of the variants beat F3, so F3 was kept. |
 | Abhishek Kumar | 24AI10007 | |
 | Prerona Majhi | 24AI10003 | Neural verification: DeBERTa V1/V2 comparison, claim-only ablation, evidence-shuffling control and paired group-bootstrap evaluation. |
 
@@ -198,8 +198,8 @@ Test confusion matrices (rows = gold; columns = predicted True / False / Conflic
 | Conflicting | 208 / 289 / 167 | 154 / 268 / 242 |
 
 **What changed vs the baseline.**
-- **Overall:** +0.007 macro-F1. We cannot attach a CI to this, because the baseline's test predictions file was later
-  overwritten and only its scores survive.
+- **Overall:** +0.007 macro-F1. The baseline's test predictions are kept in `test_predictions.csv` (repository root);
+  the final system's are in `predictions/test_predictions.csv`.
 - **True and False improved.**
 - **Conflicting got worse.** The final system predicts Conflicting for only 11 % of test claims, against 25.5 % on Dev-B
   and 18 % in the test gold labels. The offsets were fitted on dev, where Conflicting is more frequent and easier to
@@ -225,6 +225,84 @@ Dev-B column: paired group bootstrap vs F3 on Dev-B, 1,080 claims and 1,066 grou
 - **Numerical features don't help:** adding them never improved the fusion.
 
 Full table: `member5/results/fusion_ablation_results.csv`. Bootstrap details: `fusion_dev_b_bootstrap.json`.
+
+### 3.3b Post-freeze investigation: evidence-aware numerical fusion, calibration, evidence selection (Member 5)
+
+Run after the test score was locked. Saved artifacts only: no verifier was retrained, and **Dev-B and test were not
+used**. Code: `member5/src/m5_fusion_v2.py`, `m5_evidence_rerank.py`, `m5_error_analysis.py`; tests in
+`tests/test_m5_fusion_v2.py`.
+
+**Protocol.**
+1. **Selection on train_holdout (1,419 claims).** It uses the seed-13 *select*-run logits, from models trained on
+   train_fit only, so they are out-of-sample. The best variant there is pre-registered as the single candidate.
+2. **Confirmation on Dev-A (2,004 claims).** Grouped 5-fold × 3 OOF, with a paired group bootstrap (10,000 resamples)
+   against F3.
+3. **Cross-fitted class offsets.** The offsets for each fold are fitted on the other folds, so OOF scores are not
+   optimistic. F3 reproduces exactly: 0.5728 raw, 0.5927 with offsets, the same as `fusion_selection.json`.
+
+**Fusion variants**: OOF macro-F1 with cross-fitted offsets; Δ vs F3 [95 % CI] is on Dev-A.
+
+| Variant | What is added to F3 | #feat | train_holdout | Dev-A | F1 T / C / F (Dev-A) | Dev-A Δ vs F3 [95 % CI] |
+|---|---|---|---|---|---|---|
+| **F3** | – | 6 | **0.593** | **0.593** | .532 / .449 / .797 | – |
+| F5 | all 30 numeric features | 36 | 0.556 | 0.564 | .511 / .397 / .785 | −0.028 [−0.044, −0.013] |
+| B_sel | 11 a-priori alignment features | 17 | 0.568 | 0.570 | .514 / .418 / .777 | −0.023 [−0.037, −0.008] |
+| B_int | B_sel + evidence lp × {match, conflict, aligned} | 26 | 0.552 | 0.565 | .494 / .419 / .782 | −0.028 [−0.042, −0.013] |
+| B_gate | B_sel + features × evidence uncertainty | 29 | 0.573 | 0.561 | .500 / .404 / .779 | −0.032 [−0.046, −0.017] |
+| B_qual | B_sel + alignment quality (match-only, conflict-only, aligned-but-far) | 22 | 0.560 | 0.571 | .507 / .428 / .779 | −0.021 [−0.035, −0.007] |
+| B_full | everything above | 43 | 0.562 | 0.574 | .521 / .417 / .784 | −0.019 [−0.032, −0.004] |
+| C_prob | seeds averaged as probabilities, not logits | 6 | = F3 ¹ | 0.583 | .516 / .439 / .793 | −0.010 [−0.018, −0.003] |
+| C_seeds | each seed as a separate input (stacking) | 15 | = F3 ¹ | 0.592 | .535 / .455 / .787 | −0.000 [−0.011, +0.010] |
+| C_agree | claim/evidence disagreement, evidence entropy and margin | 12 | 0.591 | 0.567 | .483 / .432 / .786 | −0.026 [−0.039, −0.012] |
+
+¹ The select run has one seed, so C_prob and C_seeds coincide with F3 on train_holdout.
+
+- **No variant beat F3 on train_holdout,** so the pre-registered candidate is F3 itself and F3 stays the system
+  (`fusion_v2_selection.json`, `fusion_v2_dev_a_confirm.json`).
+- **Effect of the numeric terms.** Before offsets, the interaction variants are on par with F3 or slightly above it on
+  Dev-A (B_int 0.5775 and B_sel 0.5765 vs 0.5728 raw). After offsets they fall 2–3 points below: the numeric terms
+  shift probability mass in ways the class offsets no longer correct.
+- **LightGBM** was never better than LR (e.g. F3 0.565 vs 0.573 raw on Dev-A), as in v1.
+- **Calibration.** Mean logits beat mean probabilities (C_prob −0.010, CI below 0). Per-block temperature scaling and
+  class biases are already absorbed by the LR layer on standardised log-probabilities, so they were not run separately.
+- **More seeds.** Stacking the five existing seeds is a tie with averaging them, so training more seeds is not expected
+  to help.
+
+**Error analysis** (Dev-A OOF, `fusion_v2_error_analysis.csv`). The largest effect is **claim style**:
+- Share of claims in PolitiFact house style (a leading "Says …" or quotes), from claim text only: 49 % of train and
+  dev claims, but only 27 % of test claims.
+- Plain claims are about 76 % False and 14 % Conflicting in every split; styled claims are about 39 % False and
+  30–35 % Conflicting.
+- F3's Conflicting F1 is **0.21 on plain Dev-A claims vs 0.51 on styled ones**, and its macro-F1 on plain claims
+  (0.528) is close to its test score (0.5435). The test drop (Conflicting F1 0.31) is mainly this shift, not a
+  numerical failure.
+- By numeric state, F3 does best when the evidence MATCHes or CONFLICTs with the claim (0.62) and worst when the claim
+  has a quantity but no aligned evidence (0.56).
+
+**Follow-up (motivated by this analysis, so judged on train_holdout first).** `S_style` adds a claim-style indicator
+and its interactions with the log-probs to F3.
+- train_holdout, plain claims: +0.007 [−0.019, +0.035], a tie; overall 0.584 vs 0.593.
+- Dev-A: +0.034 [+0.001, +0.068] on plain claims, but −0.040 on styled ones.
+- **Not adopted** (`fusion_v2_followup_style.json`). The principled fix is style normalisation inside the verifier,
+  which is the v2 Kaggle runs (`pipeline/verifier_select.py`).
+
+**Experiment D: alignment-aware evidence selection** (`evidence_rerank_judged.json`). RA's top-5 is reordered with
+CE + W·[MATCH or CONFLICT with a claim quantity] + W/2·[claim year in passage]; raw digit overlap is not used.
+- Data: Member 2's 100 judged pilot claims. All 500 RA top-5 passages are judged, so nothing unjudged can enter the
+  top-3.
+- At W = 1 (fixed a priori) the top-3 changes for 17 claims. SUPPORTS/REFUTES passages per claim in the top-3:
+  0.47 vs 0.48 for RA, Δ −0.01 [−0.03, 0].
+- No weight from 0.25 to 4 helps, so retrieval is unchanged.
+- Only **27 % of claims have any SUPPORTS/REFUTES passage in RA's top-3.** Evidence recall, not aggregation, is the
+  bottleneck.
+
+**Not run, with reasons.**
+- **Passage-level verifier (Experiment A).** It needs per-passage DeBERTa inference and weakly supervised retraining
+  (GPU; no checkpoints are stored locally). With 73 % of claims having no SUPPORTS/REFUTES passage in the top-3, any
+  passage-level gain is capped.
+- **Local LLM reasoning layer.** It is not recommended: it would read the same weak evidence, and a 7B model on a
+  T4 needs several hours for dev and test (about 6,700 claims × 3 passages). The fine-tuned DeBERTa NLI verifier is
+  the stronger open-source baseline for this format.
 
 ### 3.4 Verifier decisions (train_holdout, before any dev use)
 | Decision | Result | Choice |
@@ -390,6 +468,14 @@ python member5/src/m5_features.py --split test --allow_test
 python member5/src/predict_final.py --predict              # -> predictions/test_predictions.csv
 python member5/src/predict_final.py --score                # -> member5/results/test_score.txt
 python member5/src/m5_registry_append.py                   # append EXP-010..022 to member3/results/experiment_registry.csv
+
+# 7) Post-freeze investigation, Section 3.3b (CPU; saved logits and features only; never reads Dev-B or test labels)
+python member5/src/m5_fusion_v2.py --stage select            # train_holdout -> fusion_v2_selection.json (~7 min)
+python member5/src/m5_fusion_v2.py --stage confirm --no_lgbm # Dev-A OOF vs F3 -> fusion_v2_dev_a_cv.csv (~7 min)
+python member5/src/m5_fusion_v2.py --followup                # S_style follow-up -> fusion_v2_followup_style.json
+python member5/src/m5_error_analysis.py                      # -> fusion_v2_error_analysis.{csv,json}
+python member5/src/m5_evidence_rerank.py                     # judged pool -> evidence_rerank_judged.json
+python -m pytest tests -q                                    # 203 tests
 ```
 
 `bash scripts/run_all.sh` runs the baseline pipeline. Out of memory: add `--bs 4 --accum 8` or `--max_len 256`.
@@ -474,3 +560,85 @@ test-set performance.
   `predictions/test_predictions_meta.json`.
 - **Results:** `member5/results/`, `member3/results/` and `member2/pilot_100_r3/`.
 
+
+## 7. Baseline and Retrieval (Member 1)
+
+Member 1 built the first complete pipeline: corpus loading, retrieval, a fine-tuned DeBERTa NLI verifier and the
+evaluation scripts. The later work builds on it: the final F3 system still uses this retrieval (R-A).
+
+### 7.1 Components
+| File | What it does |
+|---|---|
+| `src/common.py` | Loads the claims (drops the `doc` / `url` fields) and the 426,740-snippet corpus |
+| `src/retrieve.py` | BM25 (`bm25s`, stop-words + stemmer, top-100) + dense `BAAI/bge-small-en-v1.5` (top-100) → Reciprocal Rank Fusion (k = 60, 50 candidates) → `cross-encoder/ms-marco-MiniLM-L-6-v2` rerank → top-5. Writes `data/retrieved/{split}_{bm25,hybrid,rerank}.json` |
+| `src/retrieve_v2.py`, `src/numeric.py` | Improved retrieval: number-aware rerank (CE logit + `lam` × share of the claim's normalised numbers found in the snippet), near-duplicate removal (token Jaccard ≥ 0.8), optional sub-question queries (question text only, RRF weight 0.5) |
+| `src/proxy_eval.py` | Label-free proxy retrieval metric: a snippet is proxy-relevant if it contains all of the claim's numbers and ≥ 40 % of its content words (MRR@1, MRR@5, Recall@5) |
+| `src/baseline.py` | CPU baseline: TF-IDF + logistic regression, claim only or claim + evidence |
+| `src/train.py`, `src/predict.py` | Fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on (top-5 evidence joined with `" \| "`, claim), max length 384, 3 epochs, seed 42; predict dev/test and tune per-class logit offsets on dev |
+| `evaluate_t3.py` | Official scorer: macro-F1, per-class P/R/F1, confusion matrix |
+| `scripts/run_all.sh`, `scripts/run_ablations.sh` | Baseline pipeline; dev-only retrieval ablations |
+
+### 7.2 How to run
+From the repository root (GPU recommended for retrieval and training; out of memory: add `--bs 4 --accum 8` or
+`--max_len 256`):
+```bash
+pip install -r requirements.txt
+python -m src.common --corpus data/evidence_corpus          # sanity check: prints 426740
+
+# Baseline retrieval -> data/retrieved/{split}_{bm25,hybrid,rerank}.json
+python -m src.retrieve --corpus_dir data/evidence_corpus
+
+# Dev-only ablations (TF-IDF baselines, DeBERTa with none/bm25/hybrid/rerank evidence) -> results/results.csv
+bash scripts/run_ablations.sh
+
+# Baseline final system (scored on test once, kept as test_predictions.csv in the repository root)
+python -m src.train --evidence rerank --top_k 5 --out checkpoints/final
+python -m src.predict --model_dir checkpoints/final --evidence rerank --top_k 5 --predict_test
+python evaluate_t3.py --gold data/val_claims_quantemp.json --pred predictions/dev_predictions.csv
+
+# Improved retrieval (v2l4): number-aware rerank + dedup -> data/retrieved/{split}_v2l4_{ce,num,numdedup}.json
+python -m src.retrieve_v2 --splits train val test --prefix v2l4 --lam 4
+python -m src.proxy_eval --split val --modes bm25 hybrid rerank v2l4_ce v2l4_num v2l4_numdedup   # -> results/proxy_mrr.csv
+python -m src.train --evidence v2l4_numdedup --top_k 5 --out checkpoints/v2l4
+python -m src.predict --model_dir checkpoints/v2l4 --evidence v2l4_numdedup --top_k 5 --tag v2l4 --dev_out predictions/dev_v2l4.csv
+
+# Optional: sub-question queries (dev only)
+python -m src.retrieve_v2 --splits val --prefix v2sq --lam 4 --decomp_dir data/decomposed_questions_with_mapped_bm25_evidence
+python -m src.proxy_eval --split val --modes v2l4_numdedup v2sq_numdedup
+```
+`bash scripts/run_all.sh` runs the baseline pipeline end to end (the test scoring line is printed, not run).
+
+### 7.3 Results
+**Classification on the full official dev set** (`results/results.csv`). "Offsets" = per-class logit offsets tuned on
+dev, so that column is optimistic.
+
+| System | Evidence (top-5) | Dev macro-F1 (raw) | Dev macro-F1 (offsets) |
+|---|---|---|---|
+| TF-IDF + LR, claim only | none | 0.5172 | – |
+| TF-IDF + LR, claim + evidence | rerank | 0.5180 | – |
+| DeBERTa NLI, claim only | none | 0.5762 | 0.5812 |
+| DeBERTa NLI | BM25 | 0.5661 | 0.5710 |
+| DeBERTa NLI | hybrid (BM25 + dense, RRF) | 0.5583 | 0.5613 |
+| **DeBERTa NLI (baseline)** | **hybrid + MiniLM rerank (R-A)** | **0.5717** | **0.5800** |
+| DeBERTa NLI | number-aware rerank + dedup (`v2l4`) | 0.5765 | 0.5835 |
+
+**Baseline on test (scored once): macro-F1 0.5365.** Per-class F1:
+
+| Class | Baseline dev | Baseline test | `v2l4` dev |
+|---|---|---|---|
+| True | 0.5231 | 0.4808 | 0.5260 |
+| False | 0.7937 | 0.7710 | 0.7907 |
+| Conflicting | 0.4233 | 0.3577 | 0.4336 |
+| **Macro** | **0.5800** | **0.5365** | **0.5835** |
+
+**Proxy retrieval quality**: see the table in Section 3.1. Each stage up to the number-aware boost raises proxy MRR
+(dev MRR@5: BM25 0.237 → RRF 0.239 → rerank 0.258 → `v2l4` 0.297). Near-duplicate removal adds almost nothing, and
+sub-question queries do not help, because the decomposed questions are mostly paraphrases of the claim.
+
+**Findings.**
+- **Retrieval gains don't carry over to classification.** All DeBERTa variants are within about one point of each
+  other (0.558–0.577 raw), which is no bigger than run-to-run variation: `v2l4` scored 0.540 / 0.577 / 0.560 after
+  epochs 1 / 2 / 3.
+- **`v2l4` vs R-A is a tie:** +0.003, CI [−0.013, +0.020] (`member3/results/bootstrap_v2l4_vs_RA.json`), so R-A was kept.
+- **The proxy favours `v2l4`.** It rewards snippets that contain the claim's numbers, which is exactly what `v2l4`
+  boosts, so part of `v2l4`'s proxy gain is built in.

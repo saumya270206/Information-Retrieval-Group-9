@@ -109,3 +109,12 @@ Ranges give one token per endpoint. Snippet date prefixes, times and identifiers
 - **50 of the 100 sampled pairs involve a span the parser rejects as a non-quantity.** These are mostly numbers inside the passage's scrape-date prefix (`jan 19, 2017`, `2021-08-17`), plus `covid-19` and ordinals.
 - Those pairs are scored UNKNOWN. They test the sampler's crude regex rather than the alignment, so a re-sample (or supplement) of pairs where both sides are real quantities would make the audit more informative.
 - Parser rules were only inspected on Dev-A audit pairs and on train. Dev-B pairs were not inspected.
+
+## Post-freeze investigation (fusion v2)
+See README Section 3.3b. Short version:
+- Evidence-aware numerical fusion (interactions, gating, alignment quality, feature selection), calibration (mean
+  probabilities vs mean logits) and seed stacking were selected on train_holdout and confirmed on Dev-A OOF. None beat
+  F3, so **F3 stays frozen**. Dev-B and test were not touched.
+- Alignment-aware reranking of RA's top-5 did not add SUPPORTS/REFUTES passages to the top-3 on the judged pool.
+- Error analysis: claim style (a leading "says" or quotes; 49 % of dev claims vs 27 % of test claims) is the main
+  cause of the dev-to-test drop. F3's Conflicting F1 is 0.21 on plain claims vs 0.51 on styled ones.

@@ -73,3 +73,22 @@ python -m src.m2_report --metrics member2/pilot_100_r3/judged_metrics.json --inc
 * Reproduction re-run done on Kaggle GPU: all 18 retrieved files (train/val/test; bm25, hybrid, rerank, v2l4 variants) reproduce with 100% identical top-5 lists. Details: member2/repro_check.json.
 * Dense cache fingerprint recorded in the manifest (built fresh in that session; fp16 GPU encoding).
 * Member 2 plan items are all complete or documented as conditional and not triggered (snippet_date absent, R4 not triggered, no R-B files).
+
+# Member 5 – post-freeze study (Durva Daga)
+Run after the test score was locked, on saved logits and features only; Dev-B and test were not used. Details and the
+full table: README Section 3.3b. Code: `member5/src/m5_fusion_v2.py`, `m5_evidence_rerank.py`, `m5_error_analysis.py`;
+tests: `tests/test_m5_fusion_v2.py`.
+* Protocol: variants selected on train_holdout (seed-13 select-run logits, out-of-sample), the winner pre-registered and
+  confirmed on Dev-A grouped 5-fold x 3 OOF with cross-fitted class offsets and a paired group bootstrap vs F3.
+* Evidence-aware numerical fusion: all 30 numeric features, 11 a-priori selected alignment features, evidence-logit x
+  numeric interactions, confidence-gated features, alignment-quality features, LR vs LightGBM. All below F3 on both
+  sets (Dev-A Δ −0.019 to −0.032, CIs below 0).
+* Calibration and ensembling: mean logits beat mean probabilities (−0.010 for probabilities); stacking the five seeds ties with
+  averaging (−0.000 [−0.011, +0.010]), so more seeds are not expected to help.
+* Alignment-aware evidence reranking (MATCH/CONFLICT and year alignment, no raw digit overlap) on the 100-claim judged
+  pool: no gain in SUPPORTS/REFUTES passages in the top-3 at any weight. Only 27 % of claims have any such passage in
+  RA's top-3, so evidence recall is the bottleneck.
+* Error analysis: claim style (a leading "says" or quotes) covers 49 % of dev claims but 27 % of test claims; F3's
+  Conflicting F1 is 0.21 on plain vs 0.51 on styled Dev-A claims, which explains most of the dev-to-test drop. A
+  style-conditioned fusion did not hold up on train_holdout (+0.007 [−0.019, +0.035] on plain claims) and was not adopted.
+* Decision: F3 stays frozen. Recommended GPU use: the style-normalised v2 verifier runs.
