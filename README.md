@@ -560,3 +560,85 @@ test-set performance.
   `predictions/test_predictions_meta.json`.
 - **Results:** `member5/results/`, `member3/results/` and `member2/pilot_100_r3/`.
 
+
+## 7. Baseline and Retrieval (Member 1)
+
+Member 1 built the first complete pipeline: corpus loading, retrieval, a fine-tuned DeBERTa NLI verifier and the
+evaluation scripts. The later work builds on it: the final F3 system still uses this retrieval (R-A).
+
+### 7.1 Components
+| File | What it does |
+|---|---|
+| `src/common.py` | Loads the claims (drops the `doc` / `url` fields) and the 426,740-snippet corpus |
+| `src/retrieve.py` | BM25 (`bm25s`, stop-words + stemmer, top-100) + dense `BAAI/bge-small-en-v1.5` (top-100) → Reciprocal Rank Fusion (k = 60, 50 candidates) → `cross-encoder/ms-marco-MiniLM-L-6-v2` rerank → top-5. Writes `data/retrieved/{split}_{bm25,hybrid,rerank}.json` |
+| `src/retrieve_v2.py`, `src/numeric.py` | Improved retrieval: number-aware rerank (CE logit + `lam` × share of the claim's normalised numbers found in the snippet), near-duplicate removal (token Jaccard ≥ 0.8), optional sub-question queries (question text only, RRF weight 0.5) |
+| `src/proxy_eval.py` | Label-free proxy retrieval metric: a snippet is proxy-relevant if it contains all of the claim's numbers and ≥ 40 % of its content words (MRR@1, MRR@5, Recall@5) |
+| `src/baseline.py` | CPU baseline: TF-IDF + logistic regression, claim only or claim + evidence |
+| `src/train.py`, `src/predict.py` | Fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on (top-5 evidence joined with `" \| "`, claim), max length 384, 3 epochs, seed 42; predict dev/test and tune per-class logit offsets on dev |
+| `evaluate_t3.py` | Official scorer: macro-F1, per-class P/R/F1, confusion matrix |
+| `scripts/run_all.sh`, `scripts/run_ablations.sh` | Baseline pipeline; dev-only retrieval ablations |
+
+### 7.2 How to run
+From the repository root (GPU recommended for retrieval and training; out of memory: add `--bs 4 --accum 8` or
+`--max_len 256`):
+```bash
+pip install -r requirements.txt
+python -m src.common --corpus data/evidence_corpus          # sanity check: prints 426740
+
+# Baseline retrieval -> data/retrieved/{split}_{bm25,hybrid,rerank}.json
+python -m src.retrieve --corpus_dir data/evidence_corpus
+
+# Dev-only ablations (TF-IDF baselines, DeBERTa with none/bm25/hybrid/rerank evidence) -> results/results.csv
+bash scripts/run_ablations.sh
+
+# Baseline final system (scored on test once, kept as test_predictions.csv in the repository root)
+python -m src.train --evidence rerank --top_k 5 --out checkpoints/final
+python -m src.predict --model_dir checkpoints/final --evidence rerank --top_k 5 --predict_test
+python evaluate_t3.py --gold data/val_claims_quantemp.json --pred predictions/dev_predictions.csv
+
+# Improved retrieval (v2l4): number-aware rerank + dedup -> data/retrieved/{split}_v2l4_{ce,num,numdedup}.json
+python -m src.retrieve_v2 --splits train val test --prefix v2l4 --lam 4
+python -m src.proxy_eval --split val --modes bm25 hybrid rerank v2l4_ce v2l4_num v2l4_numdedup   # -> results/proxy_mrr.csv
+python -m src.train --evidence v2l4_numdedup --top_k 5 --out checkpoints/v2l4
+python -m src.predict --model_dir checkpoints/v2l4 --evidence v2l4_numdedup --top_k 5 --tag v2l4 --dev_out predictions/dev_v2l4.csv
+
+# Optional: sub-question queries (dev only)
+python -m src.retrieve_v2 --splits val --prefix v2sq --lam 4 --decomp_dir data/decomposed_questions_with_mapped_bm25_evidence
+python -m src.proxy_eval --split val --modes v2l4_numdedup v2sq_numdedup
+```
+`bash scripts/run_all.sh` runs the baseline pipeline end to end (the test scoring line is printed, not run).
+
+### 7.3 Results
+**Classification on the full official dev set** (`results/results.csv`). "Offsets" = per-class logit offsets tuned on
+dev, so that column is optimistic.
+
+| System | Evidence (top-5) | Dev macro-F1 (raw) | Dev macro-F1 (offsets) |
+|---|---|---|---|
+| TF-IDF + LR, claim only | none | 0.5172 | – |
+| TF-IDF + LR, claim + evidence | rerank | 0.5180 | – |
+| DeBERTa NLI, claim only | none | 0.5762 | 0.5812 |
+| DeBERTa NLI | BM25 | 0.5661 | 0.5710 |
+| DeBERTa NLI | hybrid (BM25 + dense, RRF) | 0.5583 | 0.5613 |
+| **DeBERTa NLI (baseline)** | **hybrid + MiniLM rerank (R-A)** | **0.5717** | **0.5800** |
+| DeBERTa NLI | number-aware rerank + dedup (`v2l4`) | 0.5765 | 0.5835 |
+
+**Baseline on test (scored once): macro-F1 0.5365.** Per-class F1:
+
+| Class | Baseline dev | Baseline test | `v2l4` dev |
+|---|---|---|---|
+| True | 0.5231 | 0.4808 | 0.5260 |
+| False | 0.7937 | 0.7710 | 0.7907 |
+| Conflicting | 0.4233 | 0.3577 | 0.4336 |
+| **Macro** | **0.5800** | **0.5365** | **0.5835** |
+
+**Proxy retrieval quality**: see the table in Section 3.1. Each stage up to the number-aware boost raises proxy MRR
+(dev MRR@5: BM25 0.237 → RRF 0.239 → rerank 0.258 → `v2l4` 0.297). Near-duplicate removal adds almost nothing, and
+sub-question queries do not help, because the decomposed questions are mostly paraphrases of the claim.
+
+**Findings.**
+- **Retrieval gains don't carry over to classification.** All DeBERTa variants are within about one point of each
+  other (0.558–0.577 raw), which is no bigger than run-to-run variation: `v2l4` scored 0.540 / 0.577 / 0.560 after
+  epochs 1 / 2 / 3.
+- **`v2l4` vs R-A is a tie:** +0.003, CI [−0.013, +0.020] (`member3/results/bootstrap_v2l4_vs_RA.json`), so R-A was kept.
+- **The proxy favours `v2l4`.** It rewards snippets that contain the claim's numbers, which is exactly what `v2l4`
+  boosts, so part of `v2l4`'s proxy gain is built in.
