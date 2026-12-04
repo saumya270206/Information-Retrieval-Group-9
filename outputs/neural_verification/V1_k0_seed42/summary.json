@@ -1,0 +1,15 @@
+{
+  "model": "V1",
+  "model_name": "microsoft/deberta-v3-base",
+  "k": 0,
+  "seed": 42,
+  "best_epoch": 1,
+  "best_train_holdout_macro_f1": 0.42616411331049003,
+  "train_fit_size": 8516,
+  "train_holdout_size": 1419,
+  "label_order": [
+    "True",
+    "Conflicting",
+    "False"
+  ]
+}

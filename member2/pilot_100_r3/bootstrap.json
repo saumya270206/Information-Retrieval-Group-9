@@ -1,0 +1,210 @@
+{
+ "group": "ALL",
+ "n_claims": 100,
+ "n_boot": 10000,
+ "seed": 13,
+ "base": "RA",
+ "results": {
+  "supref": {
+   "R3minilm_ce": {
+    "point": 0.4331140350877193,
+    "diff": -0.20563909774436084,
+    "ci95": [
+     -0.33147519034714157,
+     -0.09010854341736703
+    ],
+    "p_diff_gt0": 0.0,
+    "claims_better": 0,
+    "claims_worse": 9,
+    "eligible_claims": 38,
+    "ci_excludes_0": true
+   },
+   "R3bge_ce": {
+    "point": 0.32675438596491224,
+    "diff": -0.3119987468671679,
+    "ci95": [
+     -0.4786701500775748,
+     -0.1382207207207206
+    ],
+    "p_diff_gt0": 0.0004,
+    "claims_better": 5,
+    "claims_worse": 22,
+    "eligible_claims": 38,
+    "ci_excludes_0": true
+   },
+   "HYBRID": {
+    "point": 0.7462092731829574,
+    "diff": 0.10745614035087725,
+    "ci95": [
+     -0.03541800213675201,
+     0.25812499999999977
+    ],
+    "p_diff_gt0": 0.9275,
+    "claims_better": 11,
+    "claims_worse": 8,
+    "eligible_claims": 38,
+    "ci_excludes_0": false
+   },
+   "R1best_ce": {
+    "point": 0.6519110275689223,
+    "diff": 0.013157894736842146,
+    "ci95": [
+     0.0,
+     0.04411764705882354
+    ],
+    "p_diff_gt0": 0.6338,
+    "claims_better": 1,
+    "claims_worse": 0,
+    "eligible_claims": 38,
+    "ci_excludes_0": false
+   },
+   "v2l4": {
+    "point": 0.6041040100250626,
+    "diff": -0.034649122807017485,
+    "ci95": [
+     -0.10905059523809525,
+     0.05158794162826434
+    ],
+    "p_diff_gt0": 0.19,
+    "claims_better": 2,
+    "claims_worse": 9,
+    "eligible_claims": 38,
+    "ci_excludes_0": false
+   }
+  },
+  "refute": {
+   "R3minilm_ce": {
+    "point": 0.5458333333333333,
+    "diff": -0.03749999999999998,
+    "ci95": [
+     -0.125,
+     0.0
+    ],
+    "p_diff_gt0": 0.0,
+    "claims_better": 0,
+    "claims_worse": 1,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "R3bge_ce": {
+    "point": 0.3458333333333333,
+    "diff": -0.23749999999999993,
+    "ci95": [
+     -0.4895833333333333,
+     0.030312998405103497
+    ],
+    "p_diff_gt0": 0.038,
+    "claims_better": 4,
+    "claims_worse": 12,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "HYBRID": {
+    "point": 0.7208333333333333,
+    "diff": 0.13750000000000007,
+    "ci95": [
+     -0.10294117647058831,
+     0.390625
+    ],
+    "p_diff_gt0": 0.8452,
+    "claims_better": 6,
+    "claims_worse": 5,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "R1best_ce": {
+    "point": 0.6083333333333333,
+    "diff": 0.025000000000000022,
+    "ci95": [
+     0.0,
+     0.08333333333333337
+    ],
+    "p_diff_gt0": 0.6338,
+    "claims_better": 1,
+    "claims_worse": 0,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "v2l4": {
+    "point": 0.5458333333333333,
+    "diff": -0.03749999999999998,
+    "ci95": [
+     -0.11842105263157898,
+     0.045454545454545414
+    ],
+    "p_diff_gt0": 0.142,
+    "claims_better": 1,
+    "claims_worse": 4,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   }
+  },
+  "support": {
+   "R3minilm_ce": {
+    "point": 0.3104166666666667,
+    "diff": -0.4007142857142857,
+    "ci95": [
+     -0.6066666666666666,
+     -0.19523809523809527
+    ],
+    "p_diff_gt0": 0.0,
+    "claims_better": 0,
+    "claims_worse": 9,
+    "eligible_claims": 20,
+    "ci_excludes_0": true
+   },
+   "R3bge_ce": {
+    "point": 0.2791666666666667,
+    "diff": -0.4319642857142857,
+    "ci95": [
+     -0.655952380952381,
+     -0.20866251803751806
+    ],
+    "p_diff_gt0": 0.0004,
+    "claims_better": 2,
+    "claims_worse": 11,
+    "eligible_claims": 20,
+    "ci_excludes_0": true
+   },
+   "HYBRID": {
+    "point": 0.7586309523809524,
+    "diff": 0.04749999999999999,
+    "ci95": [
+     -0.13891304347826092,
+     0.24333695652173903
+    ],
+    "p_diff_gt0": 0.6833,
+    "claims_better": 5,
+    "claims_worse": 4,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "R1best_ce": {
+    "point": 0.7111309523809524,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_diff_gt0": 0.0,
+    "claims_better": 0,
+    "claims_worse": 0,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   },
+   "v2l4": {
+    "point": 0.6636309523809525,
+    "diff": -0.047499999999999876,
+    "ci95": [
+     -0.17407638888888885,
+     0.09999999999999998
+    ],
+    "p_diff_gt0": 0.2266,
+    "claims_better": 1,
+    "claims_worse": 5,
+    "eligible_claims": 20,
+    "ci_excludes_0": false
+   }
+  }
+ }
+}

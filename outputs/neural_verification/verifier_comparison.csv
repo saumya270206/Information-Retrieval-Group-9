@@ -1,0 +1,6 @@
+model,evidence_passages,condition,macro_f1,accuracy
+V1,3,Evidence,0.420974,0.642001
+V1,0,Claim-only,0.426164,0.639887
+V2,3,Evidence,0.53611,0.648344
+V2,0,Claim-only,0.520839,0.651163
+V2,3,Shuffled evidence,0.362412,0.601832

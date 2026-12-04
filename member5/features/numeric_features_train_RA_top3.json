@@ -1,0 +1,54 @@
+{
+  "parser_version": "1.1.0",
+  "split": "train",
+  "evidence": "data\\retrieved\\train_rerank.json",
+  "top_k": 3,
+  "n_claims": 9935,
+  "groups": {
+    "claim": [
+      "c_n_quantities",
+      "c_has_quantity",
+      "c_has_year",
+      "c_has_scale_word",
+      "c_has_bound",
+      "c_has_approx",
+      "c_has_change",
+      "c_has_percent",
+      "c_has_currency"
+    ],
+    "overlap": [
+      "raw_number_overlap",
+      "raw_number_overlap_top1"
+    ],
+    "match": [
+      "frac_match",
+      "any_match",
+      "match_top1",
+      "partial_match",
+      "comparator_agree"
+    ],
+    "conflict": [
+      "frac_conflict",
+      "any_conflict",
+      "frac_conflict_lenient",
+      "pct_pp_mismatch",
+      "conflict_with_debunk_cue",
+      "match_with_debunk_cue"
+    ],
+    "error": [
+      "min_rel_err",
+      "has_aligned_pair"
+    ],
+    "time": [
+      "year_found",
+      "min_year_gap",
+      "has_year_gap",
+      "period_unknown_frac"
+    ],
+    "other": [
+      "frac_unknown",
+      "n_evidence"
+    ]
+  },
+  "seconds": 18.9
+}

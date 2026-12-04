@@ -1,0 +1,34 @@
+{
+  "args": {
+    "mode": "final",
+    "model": "V2",
+    "k": 0,
+    "seed": 1,
+    "epochs": 2,
+    "lr": 2e-05,
+    "batch_size": 8,
+    "accum": 4,
+    "max_len": 128,
+    "lowercase": true,
+    "controls": false,
+    "data_dir": "data",
+    "evid_dir": "data/retrieved",
+    "split_dir": "member3/splits",
+    "out_dir": "outputs/neural_verification_final",
+    "model_path": null,
+    "limit": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8424901368093471,
+      "seconds": 111.6711106300354
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7078374209131404,
+      "seconds": 110.79797410964966
+    }
+  ],
+  "dev_a_macro_f1_raw": 0.5263539185024488
+}

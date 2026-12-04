@@ -1,0 +1,15 @@
+{
+  "model": "V2",
+  "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "k": 0,
+  "seed": 42,
+  "best_epoch": 1,
+  "best_train_holdout_macro_f1": 0.5208394800100465,
+  "train_fit_size": 8516,
+  "train_holdout_size": 1419,
+  "label_order": [
+    "True",
+    "Conflicting",
+    "False"
+  ]
+}

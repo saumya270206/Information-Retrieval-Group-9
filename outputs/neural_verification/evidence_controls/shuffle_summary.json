@@ -1,0 +1,10 @@
+{
+  "original_evidence": {
+    "macro_f1": 0.5361102212737417,
+    "accuracy": 0.6483439041578577
+  },
+  "shuffled_evidence": {
+    "macro_f1": 0.36241206959887223,
+    "accuracy": 0.6018322762508809
+  }
+}

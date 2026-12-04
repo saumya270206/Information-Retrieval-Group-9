@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  51%|#####     | 103/202 [00:00<00:00, 1027.81it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 966.18it/s] 
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  60%|#####9    | 121/202 [00:00<00:00, 1204.36it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 1168.38it/s]
+{
+ "macroF1_original": 0.5765119188915337,
+ "macroF1_lowercased_claims": 0.5632020634384983,
+ "delta_lower_minus_orig": -0.013309855453035424,
+ "ci95": [
+  -0.02389817966279123,
+  -0.0028706134783724256
+ ],
+ "predictions_changed": 257,
+ "decision_lowercase": false,
+ "reason": "lowercasing hurts macro-F1 by -0.0133 (CI excludes 0) -> keep original casing (lowercase=False)"
+}
