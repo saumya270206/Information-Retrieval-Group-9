@@ -22,3 +22,6 @@ The 106 new R3 passages were labelled twice independently (agreement 88/106, Coh
 - No retrieval variant is distinguishable from R-A at the 95% level.
 - HYBRID scoring above the reranked systems is a hypothesis for further testing, not a finding. R3 does not support the explanation that the MiniLM reranker alone is the weak link, because the larger reranker did worse on refutation. Possible causes (the reranker rewards topical relevance rather than a verdict, and reranking discards the fused rank signal) are untested.
 - R4 (BGE-base) is not triggered: the judged results do not show the dense model missing relevant evidence, since HYBRID, which includes the dense model, is the best system and BM25 alone the weakest.
+
+## Note on agreement
+The two labellings of the R3 and R2 pool sheets (88/106 agreement, Cohen's kappa 0.67 on the R3 sheet) were both produced by human labellers . The Labelling used for the pilots is human-adjudicated.
