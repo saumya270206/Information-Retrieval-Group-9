@@ -41,9 +41,11 @@ def main():
     ap.add_argument("--include", nargs="*", default=[], help="extra candidates removed from --exclude, e.g. v2l4")
     ap.add_argument("--min_rel", type=int, default=30, help="min #claims with a judged relevant passage for 'powered'")
     ap.add_argument("--out_dir", default="member2/deliverables")
+    ap.add_argument("--bootstrap", default=None, help="bootstrap.json from m2_bootstrap")
     a = ap.parse_args()
     res = json.load(open(a.metrics, encoding="utf-8"))
     rows = res["metrics"]
+    boot = json.load(open(a.bootstrap, encoding="utf-8")) if a.bootstrap else None
     skip = set(a.exclude) - set(a.include)
     by = {(r["group"], r["system"]): r for r in rows}
     out = {"source": a.metrics, "baseline": a.baseline, "rule": "R-B replaces R-A only if support-or-refute Recall@5 improves "
@@ -52,6 +54,12 @@ def main():
         if g != "ALL" or s in skip or s == a.baseline:
             continue
         d, win = decide(by[("ALL", a.baseline)], r, a.min_rel)
+        if win and boot:
+            b = boot.get("results", {}).get("supref", {}).get(s)
+            if b is None:
+                d += " [no bootstrap CI]"
+            elif not b["ci_excludes_0"]:
+                d = d.replace("R-B wins", "nominal win, not distinguishable from R-A")
         out["decisions"][s] = {"decision": d, "wins": win}
     if "numeric_boost_check_RA_vs_v2l4" in res:
         out["numeric_boost_check_RA_vs_v2l4"] = res["numeric_boost_check_RA_vs_v2l4"]
