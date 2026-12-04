@@ -226,6 +226,84 @@ Dev-B column: paired group bootstrap vs F3 on Dev-B, 1,080 claims and 1,066 grou
 
 Full table: `member5/results/fusion_ablation_results.csv`. Bootstrap details: `fusion_dev_b_bootstrap.json`.
 
+### 3.3b Post-freeze investigation: evidence-aware numerical fusion, calibration, evidence selection (Member 5)
+
+Run after the test score was locked. Saved artifacts only: no verifier was retrained, and **Dev-B and test were not
+used**. Code: `member5/src/m5_fusion_v2.py`, `m5_evidence_rerank.py`, `m5_error_analysis.py`; tests in
+`tests/test_m5_fusion_v2.py`.
+
+**Protocol.**
+1. **Selection on train_holdout (1,419 claims).** It uses the seed-13 *select*-run logits, from models trained on
+   train_fit only, so they are out-of-sample. The best variant there is pre-registered as the single candidate.
+2. **Confirmation on Dev-A (2,004 claims).** Grouped 5-fold × 3 OOF, with a paired group bootstrap (10,000 resamples)
+   against F3.
+3. **Cross-fitted class offsets.** The offsets for each fold are fitted on the other folds, so OOF scores are not
+   optimistic. F3 reproduces exactly: 0.5728 raw, 0.5927 with offsets, the same as `fusion_selection.json`.
+
+**Fusion variants**: OOF macro-F1 with cross-fitted offsets; Δ vs F3 [95 % CI] is on Dev-A.
+
+| Variant | What is added to F3 | #feat | train_holdout | Dev-A | F1 T / C / F (Dev-A) | Dev-A Δ vs F3 [95 % CI] |
+|---|---|---|---|---|---|---|
+| **F3** | – | 6 | **0.593** | **0.593** | .532 / .449 / .797 | – |
+| F5 | all 30 numeric features | 36 | 0.556 | 0.564 | .511 / .397 / .785 | −0.028 [−0.044, −0.013] |
+| B_sel | 11 a-priori alignment features | 17 | 0.568 | 0.570 | .514 / .418 / .777 | −0.023 [−0.037, −0.008] |
+| B_int | B_sel + evidence lp × {match, conflict, aligned} | 26 | 0.552 | 0.565 | .494 / .419 / .782 | −0.028 [−0.042, −0.013] |
+| B_gate | B_sel + features × evidence uncertainty | 29 | 0.573 | 0.561 | .500 / .404 / .779 | −0.032 [−0.046, −0.017] |
+| B_qual | B_sel + alignment quality (match-only, conflict-only, aligned-but-far) | 22 | 0.560 | 0.571 | .507 / .428 / .779 | −0.021 [−0.035, −0.007] |
+| B_full | everything above | 43 | 0.562 | 0.574 | .521 / .417 / .784 | −0.019 [−0.032, −0.004] |
+| C_prob | seeds averaged as probabilities, not logits | 6 | = F3 ¹ | 0.583 | .516 / .439 / .793 | −0.010 [−0.018, −0.003] |
+| C_seeds | each seed as a separate input (stacking) | 15 | = F3 ¹ | 0.592 | .535 / .455 / .787 | −0.000 [−0.011, +0.010] |
+| C_agree | claim/evidence disagreement, evidence entropy and margin | 12 | 0.591 | 0.567 | .483 / .432 / .786 | −0.026 [−0.039, −0.012] |
+
+¹ The select run has one seed, so C_prob and C_seeds coincide with F3 on train_holdout.
+
+- **No variant beat F3 on train_holdout,** so the pre-registered candidate is F3 itself and F3 stays the system
+  (`fusion_v2_selection.json`, `fusion_v2_dev_a_confirm.json`).
+- **Effect of the numeric terms.** Before offsets, the interaction variants are on par with F3 or slightly above it on
+  Dev-A (B_int 0.5775 and B_sel 0.5765 vs 0.5728 raw). After offsets they fall 2–3 points below: the numeric terms
+  shift probability mass in ways the class offsets no longer correct.
+- **LightGBM** was never better than LR (e.g. F3 0.565 vs 0.573 raw on Dev-A), as in v1.
+- **Calibration.** Mean logits beat mean probabilities (C_prob −0.010, CI below 0). Per-block temperature scaling and
+  class biases are already absorbed by the LR layer on standardised log-probabilities, so they were not run separately.
+- **More seeds.** Stacking the five existing seeds is a tie with averaging them, so training more seeds is not expected
+  to help.
+
+**Error analysis** (Dev-A OOF, `fusion_v2_error_analysis.csv`). The largest effect is **claim style**:
+- Share of claims in PolitiFact house style (a leading "Says …" or quotes), from claim text only: 49 % of train and
+  dev claims, but only 27 % of test claims.
+- Plain claims are about 76 % False and 14 % Conflicting in every split; styled claims are about 39 % False and
+  30–35 % Conflicting.
+- F3's Conflicting F1 is **0.21 on plain Dev-A claims vs 0.51 on styled ones**, and its macro-F1 on plain claims
+  (0.528) is close to its test score (0.5435). The test drop (Conflicting F1 0.31) is mainly this shift, not a
+  numerical failure.
+- By numeric state, F3 does best when the evidence MATCHes or CONFLICTs with the claim (0.62) and worst when the claim
+  has a quantity but no aligned evidence (0.56).
+
+**Follow-up (motivated by this analysis, so judged on train_holdout first).** `S_style` adds a claim-style indicator
+and its interactions with the log-probs to F3.
+- train_holdout, plain claims: +0.007 [−0.019, +0.035], a tie; overall 0.584 vs 0.593.
+- Dev-A: +0.034 [+0.001, +0.068] on plain claims, but −0.040 on styled ones.
+- **Not adopted** (`fusion_v2_followup_style.json`). The principled fix is style normalisation inside the verifier,
+  which is the v2 Kaggle runs (`pipeline/verifier_select.py`).
+
+**Experiment D: alignment-aware evidence selection** (`evidence_rerank_judged.json`). RA's top-5 is reordered with
+CE + W·[MATCH or CONFLICT with a claim quantity] + W/2·[claim year in passage]; raw digit overlap is not used.
+- Data: Member 2's 100 judged pilot claims. All 500 RA top-5 passages are judged, so nothing unjudged can enter the
+  top-3.
+- At W = 1 (fixed a priori) the top-3 changes for 17 claims. SUPPORTS/REFUTES passages per claim in the top-3:
+  0.47 vs 0.48 for RA, Δ −0.01 [−0.03, 0].
+- No weight from 0.25 to 4 helps, so retrieval is unchanged.
+- Only **27 % of claims have any SUPPORTS/REFUTES passage in RA's top-3.** Evidence recall, not aggregation, is the
+  bottleneck.
+
+**Not run, with reasons.**
+- **Passage-level verifier (Experiment A).** It needs per-passage DeBERTa inference and weakly supervised retraining
+  (GPU; no checkpoints are stored locally). With 73 % of claims having no SUPPORTS/REFUTES passage in the top-3, any
+  passage-level gain is capped.
+- **Local LLM reasoning layer.** It is not recommended: it would read the same weak evidence, and a 7B model on a
+  T4 needs several hours for dev and test (about 6,700 claims × 3 passages). The fine-tuned DeBERTa NLI verifier is
+  the stronger open-source baseline for this format.
+
 ### 3.4 Verifier decisions (train_holdout, before any dev use)
 | Decision | Result | Choice |
 |---|---|---|
@@ -390,6 +468,14 @@ python member5/src/m5_features.py --split test --allow_test
 python member5/src/predict_final.py --predict              # -> predictions/test_predictions.csv
 python member5/src/predict_final.py --score                # -> member5/results/test_score.txt
 python member5/src/m5_registry_append.py                   # append EXP-010..022 to member3/results/experiment_registry.csv
+
+# 7) Post-freeze investigation, Section 3.3b (CPU; saved logits and features only; never reads Dev-B or test labels)
+python member5/src/m5_fusion_v2.py --stage select            # train_holdout -> fusion_v2_selection.json (~7 min)
+python member5/src/m5_fusion_v2.py --stage confirm --no_lgbm # Dev-A OOF vs F3 -> fusion_v2_dev_a_cv.csv (~7 min)
+python member5/src/m5_fusion_v2.py --followup                # S_style follow-up -> fusion_v2_followup_style.json
+python member5/src/m5_error_analysis.py                      # -> fusion_v2_error_analysis.{csv,json}
+python member5/src/m5_evidence_rerank.py                     # judged pool -> evidence_rerank_judged.json
+python -m pytest tests -q                                    # 203 tests
 ```
 
 `bash scripts/run_all.sh` runs the baseline pipeline. Out of memory: add `--bs 4 --accum 8` or `--max_len 256`.
