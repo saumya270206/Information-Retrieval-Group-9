@@ -1,0 +1,185 @@
+{
+  "all_reproduced": true,
+  "files": {
+    "test_bm25.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "test_hybrid.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "test_rerank.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "test_v2l4_ce.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "test_v2l4_num.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "test_v2l4_numdedup.json": {
+      "n_a": 3656,
+      "n_b": 3656,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_bm25.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_hybrid.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_rerank.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_v2l4_ce.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_v2l4_num.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "train_v2l4_numdedup.json": {
+      "n_a": 9935,
+      "n_b": 9935,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_bm25.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_hybrid.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_rerank.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_v2l4_ce.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_v2l4_num.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    },
+    "val_v2l4_numdedup.json": {
+      "n_a": 3084,
+      "n_b": 3084,
+      "same_count": true,
+      "identical_list_rate": 1.0,
+      "identical_set_rate": 1.0,
+      "top1_agree_rate": 1.0,
+      "max_abs_score_diff_where_same_list": 0.0,
+      "reproduced": true
+    }
+  }
+}
