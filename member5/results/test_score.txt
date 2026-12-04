@@ -1,0 +1,15 @@
+              precision    recall  f1-score   support
+
+        True     0.4619    0.6248    0.5311       717
+       False     0.7864    0.7881    0.7873      2275
+ Conflicting     0.4113    0.2515    0.3121       664
+
+    accuracy                         0.6586      3656
+   macro avg     0.5532    0.5548    0.5435      3656
+weighted avg     0.6546    0.6586    0.6507      3656
+
+Confusion matrix (rows = gold, cols = predicted): ['True', 'False', 'Conflicting']
+[[ 448  198   71]
+ [ 314 1793  168]
+ [ 208  289  167]]
+Macro-F1: 0.5435

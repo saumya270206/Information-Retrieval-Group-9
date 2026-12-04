@@ -1,0 +1,7 @@
+{
+ "val_claims_overlapping_train": 100,
+ "shared_url_pairs": 97,
+ "dup_text_pairs": 41,
+ "label_agree_url": 71,
+ "label_agree_text": 41
+}

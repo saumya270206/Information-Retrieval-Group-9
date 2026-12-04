@@ -401,5 +401,11 @@
       "expected_claims_from_readme": 3656
     }
   ],
-  "all_integrity_checks_ok": true
+  "all_integrity_checks_ok": true,
+  "reproduction_check": {
+    "done": false,
+    "reason": "full-split retrieval re-run needs a GPU and the dense cache, which is not in the repository",
+    "partial_evidence": "the reranker run on 50 val claims reproduced the existing rerank top-5 lists on 50/50 claims; the claim-only control of the query-fusion run reproduced them on 40/40"
+  },
+  "cache_fingerprint": null
 }

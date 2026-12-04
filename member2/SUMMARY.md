@@ -5,9 +5,10 @@
 |---|---|---|
 | T1 export + manifest + integrity | **DONE on real data** (2026-12-02): 426,740 passages; train/val/test = 9,935/3,084/3,656 claims; all integrity checks OK | `src/m2_common.py`, `src/m2_export.py`, `member2/evidence_export/` |
 | T1 repro re-run (GPU) | pending (needs GPU + `cache/`, which is not in the repo) | `src/m2_repro_check.py` |
-| T2 pilot pool + blind sheets | code ready (tested on synthetic) | `src/m2_pool.py` |
-| T2 judged metrics + numeric-boost check | code ready (tested on synthetic) | `src/m2_judged_metrics.py` |
-| T3 R1-R4 | pending | |
+| T2 pilot pool + blind sheets | DONE (40 val claims, 426 passages, labelled by Claude, LLM-assisted) | `src/m2_pool.py` |
+| T2 judged metrics + numeric-boost check | DONE on pilot (see results below); human spot-check pending | `src/m2_judged_metrics.py`, `src/m2_spotcheck.py` |
+| T3 R1 query-group fusion | code ready (GPU) | `src/m2_r1_queryfusion.py`, `src/m2_extend_pool.py` |
+| T3 R2, R3, R4 | pending | |
 
 ## Findings from the real Task-1 run
 * Corpus: no `snippet_date` field. Records are id -> text strings; the date is a prefix inside the text
@@ -25,3 +26,31 @@ python -m src.m2_judged_metrics --sheet_b member2/pilot/annotation_sheet_B.csv
 # after adjudication add:  --final member2/pilot/adjudicated.csv
 ```
 Share only the annotation sheets + ANNOTATION_GUIDE.md with annotators; `pool_key.json` holds gold labels and system identity (private).
+
+## Pilot results (40 val claims, 4-system pool; pooled recall; labels = LLM-assisted)
+Support-or-refute Recall@5: BM25 .53, HYBRID .60, RA .80, v2l4 .87. Refutation Recall@5: RA .92, v2l4 1.00.
+Only 7 REFUTES and 35 SUPPORTS passages in the pool -> per-group numbers are very noisy. v2l4 lost no refuting passage
+that RA found (RA-only refutes = 0, v2l4-only = 1). Conclusion so far: no evidence the numeric boost hurts refutation; confirm with a human spot-check and a larger pilot.
+R-B rule is not yet applied (needs R1-R4 outputs judged on the same pool).
+
+## Task 3 R1 - how to run (GPU)
+```bash
+python -c "import json;print(json.dumps(list(json.load(open('member2/pilot/pool_key.json'))['claims'])))" > member2/pilot/pilot_claim_ids.json
+python -m src.m2_r1_queryfusion --split val --only_ids member2/pilot/pilot_claim_ids.json --out_dir data/retrieved_r1 --cache_dir cache
+python -m src.m2_extend_pool --systems R1eq_ce=data/retrieved_r1/val_r1_eq_ce.json R1best_ce=data/retrieved_r1/val_r1_best_ce.json \
+     R1eq_nd=data/retrieved_r1/val_r1_eq_numdedup.json R1best_nd=data/retrieved_r1/val_r1_best_numdedup.json --out_dir member2/pilot_r1
+# judge member2/pilot_r1/annotation_sheet_new.csv, then:
+python -m src.m2_judged_metrics --key member2/pilot_r1/pool_key.json --more member2/pilot_r1/annotation_sheet_new.csv --out_dir member2/pilot_r1
+```
+
+## Task 3 R3 and deliverables - how to run
+```bash
+# Kaggle (GPU), reuse the saved cache/ if available
+python -m src.m2_r3_reranker --split val --only_ids member2/pilot_100_ids.json --n 50 --out_dir member2/r3_results --cache_dir cache
+# Mac: add the R3 systems to the judged pool, label the new sheet, then
+python -m src.m2_extend_pool --key member2/pilot_100_r1/pool_key.json --sheet member2/pilot_100/annotation_sheet_A.csv \
+   --more member2/pilot_100_r1/annotation_sheet_new.csv \
+   --systems R3minilm_ce=member2/r3_results/val_r3_minilm_ce.json R3bge_ce=member2/r3_results/val_r3_bge_ce.json --out_dir member2/pilot_100_r3
+# after labelling: judged metrics, then the deliverables with the R-B rule
+python -m src.m2_report --metrics member2/pilot_100_r3/judged_metrics.json --include v2l4 --out_dir member2/deliverables
+```

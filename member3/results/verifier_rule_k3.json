@@ -1,0 +1,22 @@
+{
+ "baseline": "V1",
+ "challenger": "V2",
+ "macroF1_V1": 0.4209737316454995,
+ "macroF1_V2": 0.5361102212737417,
+ "diff_challenger_minus_baseline": 0.11513648962824224,
+ "ci95": [
+  0.08438258426858403,
+  0.14453524530559966
+ ],
+ "half_width": 0.03007633051850782,
+ "n_claims": 1419,
+ "n_groups": 1375,
+ "n_seeds": {
+  "V1": 1,
+  "V2": 1
+ },
+ "tied": false,
+ "selected": "V2",
+ "reason": "V2 beats V1 by +0.1151 > half-width 0.0301: promote V2",
+ "rule": "paired-bootstrap (group-resampled, 10,000, 95%) half-width on train-holdout; within it -> keep baseline"
+}

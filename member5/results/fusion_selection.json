@@ -1,0 +1,223 @@
+{
+  "chosen": "F3",
+  "priority": "F3",
+  "rule": "best Dev-A OOF config replaces the priority config only if the paired group bootstrap CI of its gain is above 0",
+  "comparisons": {},
+  "configs": [
+    {
+      "config": "F0",
+      "inputs": "claim",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5521298456781693,
+      "oof_macro_f1_lgbm": 0.5163053557556245,
+      "lgbm_minus_lr_ci95": [
+        -0.05372555563525338,
+        -0.017759808269266056
+      ],
+      "offsets_[Cf,F]": [
+        0.3,
+        1.0
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5521298456781693,
+      "oof_macro_f1": 0.5618565278992017,
+      "P_True": 0.5014749262536873,
+      "R_True": 0.425,
+      "F1_True": 0.46008119079837617,
+      "P_Conflicting": 0.41237113402061853,
+      "R_Conflicting": 0.4576659038901602,
+      "F1_Conflicting": 0.43383947939262474,
+      "P_False": 0.7872881355932203,
+      "R_False": 0.7960582690659811,
+      "F1_False": 0.7916489135066042
+    },
+    {
+      "config": "F1",
+      "inputs": "evidence",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5541779979279979,
+      "oof_macro_f1_lgbm": 0.5395924145191701,
+      "lgbm_minus_lr_ci95": [
+        -0.035040441747492206,
+        0.005893505417458665
+      ],
+      "offsets_[Cf,F]": [
+        0.3,
+        1.0
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5541779979279979,
+      "oof_macro_f1": 0.5632136265018491,
+      "P_True": 0.5077881619937694,
+      "R_True": 0.4075,
+      "F1_True": 0.4521497919556172,
+      "P_Conflicting": 0.4087301587301587,
+      "R_Conflicting": 0.47139588100686497,
+      "F1_Conflicting": 0.43783209351753455,
+      "P_False": 0.7955894826123834,
+      "R_False": 0.803770351328192,
+      "F1_False": 0.7996589940323956
+    },
+    {
+      "config": "F2",
+      "inputs": "numeric",
+      "model": "lr",
+      "C": 0.03,
+      "oof_macro_f1_lr_best": 0.4133659310304815,
+      "oof_macro_f1_lgbm": 0.39049243525409366,
+      "lgbm_minus_lr_ci95": [
+        -0.04224491322237744,
+        -0.0023652656227096834
+      ],
+      "offsets_[Cf,F]": [
+        0.0,
+        0.0
+      ],
+      "offsets_used": false,
+      "oof_macro_f1_no_offsets": 0.4133659310304815,
+      "oof_macro_f1": 0.4133659310304815,
+      "P_True": 0.3103448275862069,
+      "R_True": 0.27,
+      "F1_True": 0.2887700534759358,
+      "P_Conflicting": 0.2735632183908046,
+      "R_Conflicting": 0.2723112128146453,
+      "F1_Conflicting": 0.27293577981651373,
+      "P_False": 0.6633906633906634,
+      "R_False": 0.6940874035989717,
+      "F1_False": 0.678391959798995
+    },
+    {
+      "config": "F3",
+      "inputs": "claim+evidence",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5728178927596138,
+      "oof_macro_f1_lgbm": 0.5654156706960491,
+      "lgbm_minus_lr_ci95": [
+        -0.025630054261322966,
+        0.010230426279446233
+      ],
+      "offsets_[Cf,F]": [
+        0.2,
+        0.6
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5728178927596138,
+      "oof_macro_f1": 0.5926915639171305,
+      "P_True": 0.5103448275862069,
+      "R_True": 0.555,
+      "F1_True": 0.5317365269461077,
+      "P_Conflicting": 0.42168674698795183,
+      "R_Conflicting": 0.4805491990846682,
+      "F1_Conflicting": 0.44919786096256686,
+      "P_False": 0.8328664799253035,
+      "R_False": 0.7643530419880035,
+      "F1_False": 0.7971403038427167
+    },
+    {
+      "config": "F4",
+      "inputs": "evidence+numeric",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5489285333056738,
+      "oof_macro_f1_lgbm": 0.5297793182617503,
+      "lgbm_minus_lr_ci95": [
+        -0.038210233104755485,
+        0.000968851865364299
+      ],
+      "offsets_[Cf,F]": [
+        0.2,
+        0.3
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5489285333056738,
+      "oof_macro_f1": 0.5539374349639571,
+      "P_True": 0.4601366742596811,
+      "R_True": 0.505,
+      "F1_True": 0.48152562574493446,
+      "P_Conflicting": 0.35664335664335667,
+      "R_Conflicting": 0.4668192219679634,
+      "F1_Conflicting": 0.4043607532210109,
+      "P_False": 0.8439073514602216,
+      "R_False": 0.7180805484147387,
+      "F1_False": 0.7759259259259259
+    },
+    {
+      "config": "F5",
+      "inputs": "claim+evidence+numeric",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5624986515363523,
+      "oof_macro_f1_lgbm": 0.5604343992429396,
+      "lgbm_minus_lr_ci95": [
+        -0.021776428775247412,
+        0.015820788955835004
+      ],
+      "offsets_[Cf,F]": [
+        0.2,
+        0.7
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5624986515363523,
+      "oof_macro_f1": 0.5737920861887736,
+      "P_True": 0.5036496350364964,
+      "R_True": 0.5175,
+      "F1_True": 0.5104808877928483,
+      "P_Conflicting": 0.4017278617710583,
+      "R_Conflicting": 0.425629290617849,
+      "F1_Conflicting": 0.41333333333333333,
+      "P_False": 0.8106194690265487,
+      "R_False": 0.7849185946872322,
+      "F1_False": 0.7975620374401393
+    },
+    {
+      "config": "F5n",
+      "inputs": "claim+evidence+numeric+nli",
+      "model": "lr",
+      "C": 1.0,
+      "oof_macro_f1_lr_best": 0.5679339756521071,
+      "oof_macro_f1_lgbm": 0.5621978869255682,
+      "lgbm_minus_lr_ci95": [
+        -0.02395699728439888,
+        0.013397956080287278
+      ],
+      "offsets_[Cf,F]": [
+        0.2,
+        0.2
+      ],
+      "offsets_used": true,
+      "oof_macro_f1_no_offsets": 0.5679339756521071,
+      "oof_macro_f1": 0.5733613366015026,
+      "P_True": 0.4823008849557522,
+      "R_True": 0.545,
+      "F1_True": 0.5117370892018779,
+      "P_Conflicting": 0.37796610169491524,
+      "R_Conflicting": 0.5102974828375286,
+      "F1_Conflicting": 0.4342745861733204,
+      "P_False": 0.8565488565488566,
+      "R_False": 0.7060839760068551,
+      "F1_False": 0.7740723344293096
+    }
+  ],
+  "sources": {
+    "claim": [
+      "outputs\\neural_verification_final\\final_V2_k0_seed1_lc\\dev_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k0_seed2_lc\\dev_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k0_seed3_lc\\dev_logits.csv"
+    ],
+    "evidence": [
+      "outputs\\neural_verification_final\\final_V2_k3_seed1_lc\\dev_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k3_seed2_lc\\dev_logits.csv"
+    ],
+    "numeric": [
+      "member5\\features\\numeric_features_val_RA_top3.csv"
+    ],
+    "nli": [
+      "member3\\nli_features\\nli_features_val_RA_top3.csv"
+    ]
+  },
+  "dev_a_n": 2004,
+  "complete": true
+}

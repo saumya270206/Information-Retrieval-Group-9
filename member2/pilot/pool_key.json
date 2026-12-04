@@ -1,0 +1,6954 @@
+{
+ "split": "val",
+ "seed": 13,
+ "k": 5,
+ "systems": {
+  "BM25": "bm25",
+  "HYBRID": "hybrid",
+  "RA": "rerank",
+  "v2l4": "v2l4_numdedup"
+ },
+ "claims": {
+  "val_00048": {
+   "row_index": 48,
+   "claim": "SaySocialist candidate Norman Thomas said in 1944 that the Democratic Party had adopted the Socialist platform.",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_00048|P01",
+     "passage_ids": [
+      "318941"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P02",
+     "passage_ids": [
+      "369490"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P03",
+     "passage_ids": [
+      "11246"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P04",
+     "passage_ids": [
+      "107386"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P05",
+     "passage_ids": [
+      "193660"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P06",
+     "passage_ids": [
+      "187615"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P07",
+     "passage_ids": [
+      "377405"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P08",
+     "passage_ids": [
+      "132974"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P09",
+     "passage_ids": [
+      "391349"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P10",
+     "passage_ids": [
+      "21683"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00048|P11",
+     "passage_ids": [
+      "413660"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_00117": {
+   "row_index": 117,
+   "claim": "People getting COVID-19 vaccines will die within five years.",
+   "gold_label": "False",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_00117|P01",
+     "passage_ids": [
+      "47774"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P02",
+     "passage_ids": [
+      "66901"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P03",
+     "passage_ids": [
+      "294784"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P04",
+     "passage_ids": [
+      "410808"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P05",
+     "passage_ids": [
+      "38367"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P06",
+     "passage_ids": [
+      "374550"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P07",
+     "passage_ids": [
+      "268260"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P08",
+     "passage_ids": [
+      "326026"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P09",
+     "passage_ids": [
+      "313199"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P10",
+     "passage_ids": [
+      "300911"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P11",
+     "passage_ids": [
+      "318763"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00117|P12",
+     "passage_ids": [
+      "263829"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_00285": {
+   "row_index": 285,
+   "claim": "Melania Trump ripped out cherry trees, crabapple trees, and roses from 1913 when redoing the White House Rose Garden",
+   "gold_label": "Conflicting",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_00285|P01",
+     "passage_ids": [
+      "239869"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P02",
+     "passage_ids": [
+      "295080"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P03",
+     "passage_ids": [
+      "387394"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P04",
+     "passage_ids": [
+      "125750"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P05",
+     "passage_ids": [
+      "238729"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P06",
+     "passage_ids": [
+      "26954"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P07",
+     "passage_ids": [
+      "3466"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P08",
+     "passage_ids": [
+      "1679"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P09",
+     "passage_ids": [
+      "271817"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P10",
+     "passage_ids": [
+      "1016"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00285|P11",
+     "passage_ids": [
+      "386198"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_00302": {
+   "row_index": 302,
+   "claim": "Recent video shows people mourning victims in 2021 Zhengzhou flood",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_00302|P01",
+     "passage_ids": [
+      "145446"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P02",
+     "passage_ids": [
+      "195934"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P03",
+     "passage_ids": [
+      "274991"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P04",
+     "passage_ids": [
+      "369778"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P05",
+     "passage_ids": [
+      "13267"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P06",
+     "passage_ids": [
+      "125609"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P07",
+     "passage_ids": [
+      "280577"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00302|P08",
+     "passage_ids": [
+      "374274"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_00467": {
+   "row_index": 467,
+   "claim": "Rishi Sunak performing Hindu religious rituals while entering 10 Downing Street",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_00467|P01",
+     "passage_ids": [
+      "311913"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P02",
+     "passage_ids": [
+      "117624"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P03",
+     "passage_ids": [
+      "60461"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P04",
+     "passage_ids": [
+      "429639"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P05",
+     "passage_ids": [
+      "354360"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P06",
+     "passage_ids": [
+      "307202"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P07",
+     "passage_ids": [
+      "209581"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00467|P08",
+     "passage_ids": [
+      "429640"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_00537": {
+   "row_index": 537,
+   "claim": "\u201c(Barack Obama) set up anti-pandemic programs in 47 vulnerable countries as a way to protect against something like the coronavirus, exactly. Do you know that Trump closed 37 of them?\u201d",
+   "gold_label": "False",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_00537|P01",
+     "passage_ids": [
+      "280240"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P02",
+     "passage_ids": [
+      "251044"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P03",
+     "passage_ids": [
+      "361513"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P04",
+     "passage_ids": [
+      "116659"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P05",
+     "passage_ids": [
+      "221294"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P06",
+     "passage_ids": [
+      "127059"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P07",
+     "passage_ids": [
+      "408746"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P08",
+     "passage_ids": [
+      "363270"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P09",
+     "passage_ids": [
+      "126409"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P10",
+     "passage_ids": [
+      "127426"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P11",
+     "passage_ids": [
+      "244875"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P12",
+     "passage_ids": [
+      "188075"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00537|P13",
+     "passage_ids": [
+      "320010"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_00572": {
+   "row_index": 572,
+   "claim": "\"700 jobs (were) lost because Allen Boyd\" voted for the health care bill.",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_00572|P01",
+     "passage_ids": [
+      "84273"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P02",
+     "passage_ids": [
+      "414659"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P03",
+     "passage_ids": [
+      "156374"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P04",
+     "passage_ids": [
+      "167070"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P05",
+     "passage_ids": [
+      "227708"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P06",
+     "passage_ids": [
+      "406709"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P07",
+     "passage_ids": [
+      "70847"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P08",
+     "passage_ids": [
+      "17533"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P09",
+     "passage_ids": [
+      "188415"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P10",
+     "passage_ids": [
+      "82287"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P11",
+     "passage_ids": [
+      "357211"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00572|P12",
+     "passage_ids": [
+      "240059"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_00668": {
+   "row_index": 668,
+   "claim": "Says \"by reducing chronic health care costs in the State of Georgia, we can reduce the $32.8 billion lost each year due to lack of productivity and economic costs.\"",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_00668|P01",
+     "passage_ids": [
+      "99914"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P02",
+     "passage_ids": [
+      "217611"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P03",
+     "passage_ids": [
+      "5681"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P04",
+     "passage_ids": [
+      "17382"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P05",
+     "passage_ids": [
+      "241435"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P06",
+     "passage_ids": [
+      "364179"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P07",
+     "passage_ids": [
+      "128630"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00668|P08",
+     "passage_ids": [
+      "379658"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    }
+   ]
+  },
+  "val_00684": {
+   "row_index": 684,
+   "claim": "Tsunami occurred in Adana after a 7.8 magnitude earthquake hit Turkey",
+   "gold_label": "Conflicting",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_00684|P01",
+     "passage_ids": [
+      "312820"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P02",
+     "passage_ids": [
+      "183241"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P03",
+     "passage_ids": [
+      "296230"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P04",
+     "passage_ids": [
+      "369171"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P05",
+     "passage_ids": [
+      "248770"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P06",
+     "passage_ids": [
+      "405436"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P07",
+     "passage_ids": [
+      "220120"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P08",
+     "passage_ids": [
+      "398873"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P09",
+     "passage_ids": [
+      "113899"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P10",
+     "passage_ids": [
+      "283111"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P11",
+     "passage_ids": [
+      "101495"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P12",
+     "passage_ids": [
+      "298915"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P13",
+     "passage_ids": [
+      "209151"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P14",
+     "passage_ids": [
+      "391009"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00684|P15",
+     "passage_ids": [
+      "417791"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    }
+   ]
+  },
+  "val_00911": {
+   "row_index": 911,
+   "claim": "\"So far, the Recovery Act is responsible for the jobs of about 2 million Americans who would otherwise be unemployed. ... [And] the Recovery Act is on track to save or create another 1.5 million jobs in 2010.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_00911|P01",
+     "passage_ids": [
+      "110995"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P02",
+     "passage_ids": [
+      "289864"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P03",
+     "passage_ids": [
+      "293960"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P04",
+     "passage_ids": [
+      "394970"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P05",
+     "passage_ids": [
+      "96959"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P06",
+     "passage_ids": [
+      "154335"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P07",
+     "passage_ids": [
+      "210797"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P08",
+     "passage_ids": [
+      "292779"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P09",
+     "passage_ids": [
+      "319777"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00911|P10",
+     "passage_ids": [
+      "298125"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_00912": {
+   "row_index": 912,
+   "claim": "Farm credit target has been raised to a record high of 11 lakh crore rupees for 2018-19.",
+   "gold_label": "Conflicting",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_00912|P01",
+     "passage_ids": [
+      "254114"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P02",
+     "passage_ids": [
+      "287036"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P03",
+     "passage_ids": [
+      "382342"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P04",
+     "passage_ids": [
+      "196677"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P05",
+     "passage_ids": [
+      "103573"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P06",
+     "passage_ids": [
+      "215922"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P07",
+     "passage_ids": [
+      "273675"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P08",
+     "passage_ids": [
+      "51125"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P09",
+     "passage_ids": [
+      "136483"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P10",
+     "passage_ids": [
+      "164167"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00912|P11",
+     "passage_ids": [
+      "89407"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_00974": {
+   "row_index": 974,
+   "claim": "A photograph shows Jackie Kennedy reaching for help in the moments after PresidentJohn F.Kennedy was assassinated in 1963.",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_00974|P01",
+     "passage_ids": [
+      "366141"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P02",
+     "passage_ids": [
+      "217947"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P03",
+     "passage_ids": [
+      "289818"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P04",
+     "passage_ids": [
+      "74238"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P05",
+     "passage_ids": [
+      "135308"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P06",
+     "passage_ids": [
+      "194361"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P07",
+     "passage_ids": [
+      "368803"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P08",
+     "passage_ids": [
+      "53028"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P09",
+     "passage_ids": [
+      "223564"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P10",
+     "passage_ids": [
+      "54284"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P11",
+     "passage_ids": [
+      "426539"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_00974|P12",
+     "passage_ids": [
+      "316807"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_01054": {
+   "row_index": 1054,
+   "claim": "\"When you look at the earned income tax credit, it has about a 25 percent fraud rate. We're looking at $20 billion to $30 billion.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01054|P01",
+     "passage_ids": [
+      "113187"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P02",
+     "passage_ids": [
+      "266304"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P03",
+     "passage_ids": [
+      "381685"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P04",
+     "passage_ids": [
+      "180736"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P05",
+     "passage_ids": [
+      "70909"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P06",
+     "passage_ids": [
+      "117297"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P07",
+     "passage_ids": [
+      "210327"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P08",
+     "passage_ids": [
+      "358556"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P09",
+     "passage_ids": [
+      "108065"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P10",
+     "passage_ids": [
+      "250883"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P11",
+     "passage_ids": [
+      "377271"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01054|P12",
+     "passage_ids": [
+      "313845"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_01103": {
+   "row_index": 1103,
+   "claim": "Says Ann Landers said, \"At age 20, we worry about what others think of us. At age 40, we don\u2019t care what they think. At age 60, we discover that they have not been thinking of us at all.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_01103|P01",
+     "passage_ids": [
+      "274245"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01103|P02",
+     "passage_ids": [
+      "45617"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01103|P03",
+     "passage_ids": [
+      "9259"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01103|P04",
+     "passage_ids": [
+      "431438"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01103|P05",
+     "passage_ids": [
+      "174805"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01103|P06",
+     "passage_ids": [
+      "411249"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_01119": {
+   "row_index": 1119,
+   "claim": "\"The federal government is spending 25 percent of our entire economy versus 100 years ago we spent only 2 percent.\"",
+   "gold_label": "True",
+   "taxonomy": "comparison",
+   "pool": [
+    {
+     "pid_key": "val_01119|P01",
+     "passage_ids": [
+      "227459"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P02",
+     "passage_ids": [
+      "374667"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P03",
+     "passage_ids": [
+      "402324"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P04",
+     "passage_ids": [
+      "35072"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P05",
+     "passage_ids": [
+      "28340"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P06",
+     "passage_ids": [
+      "295723"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P07",
+     "passage_ids": [
+      "429663"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P08",
+     "passage_ids": [
+      "125000"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P09",
+     "passage_ids": [
+      "257001"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P10",
+     "passage_ids": [
+      "112997"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P11",
+     "passage_ids": [
+      "101425"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P12",
+     "passage_ids": [
+      "14429"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01119|P13",
+     "passage_ids": [
+      "97566"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    }
+   ]
+  },
+  "val_01128": {
+   "row_index": 1128,
+   "claim": "In 2016, there were 5,570 people in Wisconsin \"who committed crimes on probation and they were not revoked.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01128|P01",
+     "passage_ids": [
+      "379580"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P02",
+     "passage_ids": [
+      "201078"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P03",
+     "passage_ids": [
+      "205304"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P04",
+     "passage_ids": [
+      "35987"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P05",
+     "passage_ids": [
+      "202665"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P06",
+     "passage_ids": [
+      "128578"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P07",
+     "passage_ids": [
+      "318890"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P08",
+     "passage_ids": [
+      "304879"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P09",
+     "passage_ids": [
+      "270078"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01128|P10",
+     "passage_ids": [
+      "350880"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_01240": {
+   "row_index": 1240,
+   "claim": "In February 2022, the shoe brand Crocs launched a \u201cClueless\u201d collection sold exclusively on the shopping website Zappos.",
+   "gold_label": "True",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_01240|P01",
+     "passage_ids": [
+      "65843"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P02",
+     "passage_ids": [
+      "418644"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P03",
+     "passage_ids": [
+      "149500"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P04",
+     "passage_ids": [
+      "83535"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P05",
+     "passage_ids": [
+      "308251"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P06",
+     "passage_ids": [
+      "44851"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01240|P07",
+     "passage_ids": [
+      "129706"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_01258": {
+   "row_index": 1258,
+   "claim": "Says\n\"With nearly 75 percent of Americans supportive of the construction of the pipeline, Schrader needs to explain to Oregon families why he voted against this needed project.\"",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01258|P01",
+     "passage_ids": [
+      "278903"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P02",
+     "passage_ids": [
+      "54225"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P03",
+     "passage_ids": [
+      "9421"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P04",
+     "passage_ids": [
+      "153155"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P05",
+     "passage_ids": [
+      "276315"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P06",
+     "passage_ids": [
+      "150400"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P07",
+     "passage_ids": [
+      "3815"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P08",
+     "passage_ids": [
+      "249785"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P09",
+     "passage_ids": [
+      "281541"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P10",
+     "passage_ids": [
+      "137026"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01258|P11",
+     "passage_ids": [
+      "174414"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_01267": {
+   "row_index": 1267,
+   "claim": "Says James Langevin voted to spend \"$3 billion for a jet engine no one wants.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01267|P01",
+     "passage_ids": [
+      "31060"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P02",
+     "passage_ids": [
+      "51261"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P03",
+     "passage_ids": [
+      "392431"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P04",
+     "passage_ids": [
+      "158191"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P05",
+     "passage_ids": [
+      "356360"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P06",
+     "passage_ids": [
+      "131263"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P07",
+     "passage_ids": [
+      "412564"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P08",
+     "passage_ids": [
+      "300934"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P09",
+     "passage_ids": [
+      "343935"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P10",
+     "passage_ids": [
+      "317905"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01267|P11",
+     "passage_ids": [
+      "110669"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_01406": {
+   "row_index": 1406,
+   "claim": "Payday lenders profit \"from the poor by charging 1,000-plus\" percent \"interest.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01406|P01",
+     "passage_ids": [
+      "105602"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P02",
+     "passage_ids": [
+      "221244"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P03",
+     "passage_ids": [
+      "87055"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P04",
+     "passage_ids": [
+      "191094"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P05",
+     "passage_ids": [
+      "277706"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P06",
+     "passage_ids": [
+      "190296"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P07",
+     "passage_ids": [
+      "127236"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P08",
+     "passage_ids": [
+      "194026"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P09",
+     "passage_ids": [
+      "128117"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P10",
+     "passage_ids": [
+      "426313"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P11",
+     "passage_ids": [
+      "421369"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P12",
+     "passage_ids": [
+      "89482"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01406|P13",
+     "passage_ids": [
+      "174260"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    }
+   ]
+  },
+  "val_01423": {
+   "row_index": 1423,
+   "claim": "\"The $3.6 billion deficit we inherited has turned into more than a half-billion-dollar surplus.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01423|P01",
+     "passage_ids": [
+      "58735"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P02",
+     "passage_ids": [
+      "255777"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P03",
+     "passage_ids": [
+      "146604"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P04",
+     "passage_ids": [
+      "303403"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P05",
+     "passage_ids": [
+      "116042"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P06",
+     "passage_ids": [
+      "2901"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P07",
+     "passage_ids": [
+      "193745"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P08",
+     "passage_ids": [
+      "283513"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P09",
+     "passage_ids": [
+      "180284"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P10",
+     "passage_ids": [
+      "19102"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P11",
+     "passage_ids": [
+      "154565"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01423|P12",
+     "passage_ids": [
+      "253256"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_01517": {
+   "row_index": 1517,
+   "claim": "PM Narendra Modi said 1250 crore houses have been constructed",
+   "gold_label": "False",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01517|P01",
+     "passage_ids": [
+      "125257"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P02",
+     "passage_ids": [
+      "366065"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P03",
+     "passage_ids": [
+      "150059"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P04",
+     "passage_ids": [
+      "122505"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P05",
+     "passage_ids": [
+      "246505"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P06",
+     "passage_ids": [
+      "395750"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01517|P07",
+     "passage_ids": [
+      "110087"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    }
+   ]
+  },
+  "val_01719": {
+   "row_index": 1719,
+   "claim": "\"Nearly 800 million opioid pills were shipped to WV, amounting to 433 pills for every man, woman, and child in the state.\u201d",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_01719|P01",
+     "passage_ids": [
+      "173738"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P02",
+     "passage_ids": [
+      "400903"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P03",
+     "passage_ids": [
+      "149894"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P04",
+     "passage_ids": [
+      "212372"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P05",
+     "passage_ids": [
+      "141569"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P06",
+     "passage_ids": [
+      "118729"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01719|P07",
+     "passage_ids": [
+      "149290"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    }
+   ]
+  },
+  "val_01743": {
+   "row_index": 1743,
+   "claim": "\"By the time she turns 3 years old, a child born into a low-income home hears 30 million fewer words than a child from a well-off family.\"",
+   "gold_label": "True",
+   "taxonomy": "comparison",
+   "pool": [
+    {
+     "pid_key": "val_01743|P01",
+     "passage_ids": [
+      "174640"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P02",
+     "passage_ids": [
+      "373650"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P03",
+     "passage_ids": [
+      "388216"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P04",
+     "passage_ids": [
+      "348177"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P05",
+     "passage_ids": [
+      "34319"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P06",
+     "passage_ids": [
+      "298128"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P07",
+     "passage_ids": [
+      "89684"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P08",
+     "passage_ids": [
+      "106549"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P09",
+     "passage_ids": [
+      "31587"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_01743|P10",
+     "passage_ids": [
+      "177968"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_02066": {
+   "row_index": 2066,
+   "claim": "\"We are $20 trillion in debt. The Congressional Budget Office projects an additional $129 trillion of accumulated deficits over the next 30 years.\"",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_02066|P01",
+     "passage_ids": [
+      "247503"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P02",
+     "passage_ids": [
+      "203979"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P03",
+     "passage_ids": [
+      "423351"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P04",
+     "passage_ids": [
+      "304630"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P05",
+     "passage_ids": [
+      "103110"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P06",
+     "passage_ids": [
+      "81764"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P07",
+     "passage_ids": [
+      "123650"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P08",
+     "passage_ids": [
+      "99937"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P09",
+     "passage_ids": [
+      "281537"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P10",
+     "passage_ids": [
+      "322944"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P11",
+     "passage_ids": [
+      "141293"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P12",
+     "passage_ids": [
+      "129246"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P13",
+     "passage_ids": [
+      "281497"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02066|P14",
+     "passage_ids": [
+      "176240"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_02078": {
+   "row_index": 2078,
+   "claim": "A photograph shows two men standing next to a dog who had its ears cut off.",
+   "gold_label": "True",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_02078|P01",
+     "passage_ids": [
+      "156208"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P02",
+     "passage_ids": [
+      "59769"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P03",
+     "passage_ids": [
+      "46633"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P04",
+     "passage_ids": [
+      "175412"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P05",
+     "passage_ids": [
+      "209249"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P06",
+     "passage_ids": [
+      "109781"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P07",
+     "passage_ids": [
+      "185958"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P08",
+     "passage_ids": [
+      "128475"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P09",
+     "passage_ids": [
+      "140330"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P10",
+     "passage_ids": [
+      "74381"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02078|P11",
+     "passage_ids": [
+      "41455"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_02100": {
+   "row_index": 2100,
+   "claim": "A video recorded in February 2022 shows a snake slithering in an overhead light above passengers on an AirAsia flight over Malaysia.",
+   "gold_label": "True",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_02100|P01",
+     "passage_ids": [
+      "23146"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P02",
+     "passage_ids": [
+      "355464"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P03",
+     "passage_ids": [
+      "396890"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P04",
+     "passage_ids": [
+      "384535"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P05",
+     "passage_ids": [
+      "362822"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P06",
+     "passage_ids": [
+      "135816"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P07",
+     "passage_ids": [
+      "165427"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P08",
+     "passage_ids": [
+      "222482"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P09",
+     "passage_ids": [
+      "104541"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02100|P10",
+     "passage_ids": [
+      "392143"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_02155": {
+   "row_index": 2155,
+   "claim": "\"\u2018Simple math\u2019 shows Biden claims 13 million more votes than there were eligible voters who voted in 2020 election.\u201d",
+   "gold_label": "False",
+   "taxonomy": "comparison",
+   "pool": [
+    {
+     "pid_key": "val_02155|P01",
+     "passage_ids": [
+      "430675"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P02",
+     "passage_ids": [
+      "423191"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P03",
+     "passage_ids": [
+      "51738",
+      "117955"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P04",
+     "passage_ids": [
+      "173725"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P05",
+     "passage_ids": [
+      "211489"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P06",
+     "passage_ids": [
+      "430648"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P07",
+     "passage_ids": [
+      "246985"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P08",
+     "passage_ids": [
+      "265795"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P09",
+     "passage_ids": [
+      "98175"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P10",
+     "passage_ids": [
+      "278957"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02155|P11",
+     "passage_ids": [
+      "400451"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_02190": {
+   "row_index": 2190,
+   "claim": "During remarks at the White House, U.S. President Joe Biden mistakenly said 350 million Americans \u2014 more than the current population of the United States \u2014 had been vaccinated.",
+   "gold_label": "True",
+   "taxonomy": "comparison",
+   "pool": [
+    {
+     "pid_key": "val_02190|P01",
+     "passage_ids": [
+      "118490"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P02",
+     "passage_ids": [
+      "118356"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P03",
+     "passage_ids": [
+      "307145"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P04",
+     "passage_ids": [
+      "30663"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P05",
+     "passage_ids": [
+      "295564"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P06",
+     "passage_ids": [
+      "219971"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P07",
+     "passage_ids": [
+      "80732"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P08",
+     "passage_ids": [
+      "120529"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P09",
+     "passage_ids": [
+      "186061"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P10",
+     "passage_ids": [
+      "354257"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P11",
+     "passage_ids": [
+      "156786"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02190|P12",
+     "passage_ids": [
+      "74951"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_02413": {
+   "row_index": 2413,
+   "claim": "The picture showing a man draped in the Ukrainian flag embracing a woman wearing the Russian flag is a recent one during Ukraine-Russia war",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_02413|P01",
+     "passage_ids": [
+      "385804"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P02",
+     "passage_ids": [
+      "23537"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P03",
+     "passage_ids": [
+      "359049"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P04",
+     "passage_ids": [
+      "215454"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P05",
+     "passage_ids": [
+      "204789"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P06",
+     "passage_ids": [
+      "287099"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P07",
+     "passage_ids": [
+      "191899"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P08",
+     "passage_ids": [
+      "187460"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P09",
+     "passage_ids": [
+      "161009"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P10",
+     "passage_ids": [
+      "386778"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02413|P11",
+     "passage_ids": [
+      "50125"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_02430": {
+   "row_index": 2430,
+   "claim": "Says Virginia House Republicans are sacrificing $5 million a day in U.S. funds by refusing to expand Medicaid.",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_02430|P01",
+     "passage_ids": [
+      "119912"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P02",
+     "passage_ids": [
+      "355903"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P03",
+     "passage_ids": [
+      "97211"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P04",
+     "passage_ids": [
+      "136683"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P05",
+     "passage_ids": [
+      "292843"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P06",
+     "passage_ids": [
+      "355759"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P07",
+     "passage_ids": [
+      "180942"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P08",
+     "passage_ids": [
+      "67420"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P09",
+     "passage_ids": [
+      "178391"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P10",
+     "passage_ids": [
+      "359387"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02430|P11",
+     "passage_ids": [
+      "115273"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    }
+   ]
+  },
+  "val_02544": {
+   "row_index": 2544,
+   "claim": "\"We have lower family incomes in Illinois today than we had 17 years ago in Illinois ...because of the control of (House) Speaker (Michael) Madigan and his Democrats.\"",
+   "gold_label": "Conflicting",
+   "taxonomy": "comparison",
+   "pool": [
+    {
+     "pid_key": "val_02544|P01",
+     "passage_ids": [
+      "26579"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P02",
+     "passage_ids": [
+      "151931"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P03",
+     "passage_ids": [
+      "84487"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P04",
+     "passage_ids": [
+      "386391"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P05",
+     "passage_ids": [
+      "200509"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P06",
+     "passage_ids": [
+      "134577"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P07",
+     "passage_ids": [
+      "238334"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P08",
+     "passage_ids": [
+      "176142"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P09",
+     "passage_ids": [
+      "263258"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P10",
+     "passage_ids": [
+      "230452"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P11",
+     "passage_ids": [
+      "349122"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P12",
+     "passage_ids": [
+      "381978"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02544|P13",
+     "passage_ids": [
+      "120481"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_02769": {
+   "row_index": 2769,
+   "claim": "\"It\u2019s estimated that in 2018 alone, dead people received $1 billion in benefits from Medicare, Medicaid, social security payments, and federal pensions.\"",
+   "gold_label": "True",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_02769|P01",
+     "passage_ids": [
+      "108794"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P02",
+     "passage_ids": [
+      "356849"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P03",
+     "passage_ids": [
+      "412486"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P04",
+     "passage_ids": [
+      "280522"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P05",
+     "passage_ids": [
+      "216997"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P06",
+     "passage_ids": [
+      "643"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P07",
+     "passage_ids": [
+      "121389"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P08",
+     "passage_ids": [
+      "263971"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P09",
+     "passage_ids": [
+      "75278"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P10",
+     "passage_ids": [
+      "166444"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P11",
+     "passage_ids": [
+      "121791"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P12",
+     "passage_ids": [
+      "273505"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02769|P13",
+     "passage_ids": [
+      "132540"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    }
+   ]
+  },
+  "val_02802": {
+   "row_index": 2802,
+   "claim": "The National Identity Management Commission (NIMC) is giving\u00a0 out 5GB of data to those who have verified their National Identification Number (NIN).",
+   "gold_label": "False",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_02802|P01",
+     "passage_ids": [
+      "321192"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P02",
+     "passage_ids": [
+      "21175"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P03",
+     "passage_ids": [
+      "213221"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P04",
+     "passage_ids": [
+      "260118"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P05",
+     "passage_ids": [
+      "284986"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P06",
+     "passage_ids": [
+      "282312"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P07",
+     "passage_ids": [
+      "190864"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P08",
+     "passage_ids": [
+      "335259"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02802|P09",
+     "passage_ids": [
+      "185241"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    }
+   ]
+  },
+  "val_02825": {
+   "row_index": 2825,
+   "claim": "Charlie Crist \"bizarrely vetoed\" $9.7 million for a teaching hospital at the University of Florida \"despite having previously argued the budget request had merit.\"",
+   "gold_label": "True",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_02825|P01",
+     "passage_ids": [
+      "411432"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P02",
+     "passage_ids": [
+      "383882"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P03",
+     "passage_ids": [
+      "157115"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P04",
+     "passage_ids": [
+      "409042"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P05",
+     "passage_ids": [
+      "344159"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P06",
+     "passage_ids": [
+      "318017"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02825|P07",
+     "passage_ids": [
+      "274463"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  "val_02951": {
+   "row_index": 2951,
+   "claim": "For every 1p lost to benefit 'thieves', \u00a32 is lost to tax avoiders.",
+   "gold_label": "False",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_02951|P01",
+     "passage_ids": [
+      "78486"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P02",
+     "passage_ids": [
+      "336201"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P03",
+     "passage_ids": [
+      "370174"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P04",
+     "passage_ids": [
+      "333940"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P05",
+     "passage_ids": [
+      "183522"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P06",
+     "passage_ids": [
+      "81281"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P07",
+     "passage_ids": [
+      "94033"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P08",
+     "passage_ids": [
+      "232875"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P09",
+     "passage_ids": [
+      "361039"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P10",
+     "passage_ids": [
+      "332760"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P11",
+     "passage_ids": [
+      "109125"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02951|P12",
+     "passage_ids": [
+      "309877"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    }
+   ]
+  },
+  "val_02963": {
+   "row_index": 2963,
+   "claim": "Social media posts share hoax that South Korea\u2019s Covid-19 frontline workers are paid $13 daily wage",
+   "gold_label": "False",
+   "taxonomy": "statistical",
+   "pool": [
+    {
+     "pid_key": "val_02963|P01",
+     "passage_ids": [
+      "431830"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P02",
+     "passage_ids": [
+      "140929"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P03",
+     "passage_ids": [
+      "372581"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P04",
+     "passage_ids": [
+      "128484"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P05",
+     "passage_ids": [
+      "363726"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P06",
+     "passage_ids": [
+      "179367"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P07",
+     "passage_ids": [
+      "132170"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P08",
+     "passage_ids": [
+      "420233"
+     ],
+     "hits": [
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P09",
+     "passage_ids": [
+      "281201"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P10",
+     "passage_ids": [
+      "259494"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P11",
+     "passage_ids": [
+      "255094"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P12",
+     "passage_ids": [
+      "378019"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_02963|P13",
+     "passage_ids": [
+      "185869"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_03024": {
+   "row_index": 3024,
+   "claim": "Bahamians fleeing the destruction of Hurricane Dorian in late summer 2019 were forced to leave a boat to the U.S. because they didn't have visas.",
+   "gold_label": "Conflicting",
+   "taxonomy": "interval",
+   "pool": [
+    {
+     "pid_key": "val_03024|P01",
+     "passage_ids": [
+      "259774"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P02",
+     "passage_ids": [
+      "426242"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P03",
+     "passage_ids": [
+      "288283"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P04",
+     "passage_ids": [
+      "105775"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P05",
+     "passage_ids": [
+      "153704"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P06",
+     "passage_ids": [
+      "318362"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P07",
+     "passage_ids": [
+      "245513"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P08",
+     "passage_ids": [
+      "16307"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03024|P09",
+     "passage_ids": [
+      "176421"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    }
+   ]
+  },
+  "val_03065": {
+   "row_index": 3065,
+   "claim": "Photo shows a heart-breaking scene from Ukraine in 2022.",
+   "gold_label": "False",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_03065|P01",
+     "passage_ids": [
+      "254600"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P02",
+     "passage_ids": [
+      "181956"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      },
+      {
+       "system": "HYBRID",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P03",
+     "passage_ids": [
+      "413066"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P04",
+     "passage_ids": [
+      "50513"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P05",
+     "passage_ids": [
+      "229665"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P06",
+     "passage_ids": [
+      "11613"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P07",
+     "passage_ids": [
+      "335457"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P08",
+     "passage_ids": [
+      "351685"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P09",
+     "passage_ids": [
+      "253221"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03065|P10",
+     "passage_ids": [
+      "148369"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    }
+   ]
+  },
+  "val_03073": {
+   "row_index": 3073,
+   "claim": "Photo shows a five-year-old child who tested positive for COVID-19 boarding an ambulance alone",
+   "gold_label": "Conflicting",
+   "taxonomy": "temporal",
+   "pool": [
+    {
+     "pid_key": "val_03073|P01",
+     "passage_ids": [
+      "131912"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P02",
+     "passage_ids": [
+      "182083"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P03",
+     "passage_ids": [
+      "235195"
+     ],
+     "hits": [
+      {
+       "system": "RA",
+       "rank": 2
+      },
+      {
+       "system": "v2l4",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P04",
+     "passage_ids": [
+      "358432"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 2
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P05",
+     "passage_ids": [
+      "55772"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 1
+      },
+      {
+       "system": "v2l4",
+       "rank": 1
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P06",
+     "passage_ids": [
+      "315826"
+     ],
+     "hits": [
+      {
+       "system": "HYBRID",
+       "rank": 3
+      },
+      {
+       "system": "RA",
+       "rank": 3
+      },
+      {
+       "system": "v2l4",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P07",
+     "passage_ids": [
+      "340888"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 5
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P08",
+     "passage_ids": [
+      "366047"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 3
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P09",
+     "passage_ids": [
+      "101350"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 1
+      },
+      {
+       "system": "RA",
+       "rank": 4
+      },
+      {
+       "system": "v2l4",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "pid_key": "val_03073|P10",
+     "passage_ids": [
+      "58741"
+     ],
+     "hits": [
+      {
+       "system": "BM25",
+       "rank": 4
+      },
+      {
+       "system": "HYBRID",
+       "rank": 4
+      },
+      {
+       "system": "RA",
+       "rank": 5
+      },
+      {
+       "system": "v2l4",
+       "rank": 5
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "double_annotated_claims": [
+  "val_00048",
+  "val_00467",
+  "val_00537",
+  "val_00668",
+  "val_00684",
+  "val_01103",
+  "val_01423",
+  "val_02066",
+  "val_03024",
+  "val_03065"
+ ]
+}

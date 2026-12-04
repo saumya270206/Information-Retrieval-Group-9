@@ -1,0 +1,101 @@
+pair_id,verdict,reason,claim_quantity_parsed,claim_unit,claim_value,claim_period,passage_quantity_parsed,passage_unit,passage_value,passage_period,shared_context,offset_check,parser_version
+val_02141|292942|1,UNKNOWN,not_a_quantity:passage,69,count,69,,,,,,,ok,1.1.0
+val_02166|36686|1,UNKNOWN,not_a_quantity:passage,2018,year,2018,"(2018, 2018)",,,,,,ok,1.1.0
+val_02213|271544|2,UNKNOWN,not_a_quantity:passage,2021,year,2021,"(2021, 2021)",,,,,,ok,1.1.0
+val_00790|400726|2,UNKNOWN,weak_context_for_conflict,"$1,000",currency,1000,,$3.8 million,currency,3800000.0,,fema,ok,1.1.0
+val_02831|337334|0,UNKNOWN,not_a_quantity:passage,90,count,90,,,,,,,ok,1.1.0
+val_01065|8322|0,MATCH,value_equal,80,count,80,,80,count,80,,ballot cast donald president show trump,ok,1.1.0
+val_02866|243426|0,UNKNOWN,not_a_quantity:passage,"11,000",count,11000,"(1789, 1789)",,,,,,ok,1.1.0
+val_01365|239825|0,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_01108|190711|0,UNKNOWN,year_other,2020,year,2020,"(2020, 2020)",2020,year,2020,"(2020, 2020)",,ok,1.1.0
+val_02303|376466|1,UNKNOWN,not_a_quantity:passage,4.0,count,4.0,,,,,,,ok,1.1.0
+val_01968|33945|1,MATCH,value_equal,"87,000",count,87000,,"87,000",count,87000,,agent army democrat irs,ok,1.1.0
+val_01288|191636|1,UNKNOWN,year_other,2021,year,2021,"(2021, 2021)",2021,year,2021,"(2021, 2021)",,ok,1.1.0
+val_01095|387322|2,MATCH,value_equal,15,count,15,,15,count,15,,city,ok,1.1.0
+val_02815|269775|1,UNKNOWN,not_a_quantity:passage,50 percent,percent,50,,,,,,,ok,1.1.0
+val_01737|131775|0,UNKNOWN,not_a_quantity:passage,"52,000",count,52000,"(2021, 2021)",,,,,,ok,1.1.0
+val_00805|73398|0,MATCH,value_equal,91%,percent,91,,90 percent,percent,90,,attempt terrorist,ok,1.1.0
+val_00001|276685|1,UNKNOWN,not_a_quantity:passage,2023,year,2023,"(2023, 2023)",,,,,,ok,1.1.0
+val_01008|17632|2,UNKNOWN,year_other,2016,year,2016,"(2016, 2016)",2021,year,2021,"(2021, 2021)",,ok,1.1.0
+val_01254|142450|0,UNKNOWN,head_mismatch,1,count,1,,413,count,413,,kill terrorist,ok,1.1.0
+val_00674|140488|1,UNKNOWN,no_shared_context,"$20,000",currency,20000,,$6,currency,6,,,ok,1.1.0
+val_01920|362149|2,MATCH,value_equal,"5,698",count,5698,"(2013, 2013)","5,698",count,5698,"(2013, 2013)",death south,ok,1.1.0
+val_01160|97849|1,UNKNOWN,not_a_quantity:passage,200,count,200,,,,,,,ok,1.1.0
+val_01733|227591|0,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_02158|270049|1,UNKNOWN,unit_mismatch:count/year,14,count,14,,2022,year,2022,"(2022, 2022)",,ok,1.1.0
+val_02913|80595|2,UNKNOWN,not_a_quantity:passage,$160 million,currency,160000000,,,,,,,ok,1.1.0
+val_00696|348970|2,UNKNOWN,not_a_quantity:claim,,,,,01,year,2001,"(2001, 2001)",,ok,1.1.0
+val_02872|420869|0,UNKNOWN,not_a_quantity:passage,2,count,2,,,,,,,ok,1.1.0
+val_02513|9334|2,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_01826|63397|0,MATCH,value_equal,$3 billion,currency,3000000000,,$3 billion,currency,3000000000,,guarante largest revenue,ok,1.1.0
+val_00533|24042|1,UNKNOWN,not_a_quantity:passage,6,count,6,,,,,,,ok,1.1.0
+val_01018|295905|1,UNKNOWN,year_other,1967,year,1967,"(1967, 1967)",2008,year,2008,"(2008, 2008)",chinese soldier,ok,1.1.0
+val_01133|122207|0,MATCH,value_equal,44 percent,percent,44,,44 percent,percent,44,,angele became graduation los mayor,ok,1.1.0
+val_02876|76436|0,UNKNOWN,weak_context_for_conflict,21,count,21,,70,count,70,"(1950, 1950)",old,ok,1.1.0
+val_02349|196246|2,UNKNOWN,not_a_quantity:passage,1997,year,1997,"(1997, 1997)",,,,,,ok,1.1.0
+val_01627|238950|2,UNKNOWN,year_other,2016,year,2016,"(2016, 2016)",2020,year,2020,"(2020, 2020)",election,ok,1.1.0
+val_01734|163772|1,UNKNOWN,no_shared_context,"$102,000",currency,102000,,$15,currency,15,,,ok,1.1.0
+val_00181|181807|1,UNKNOWN,not_a_quantity:passage,"50,000",count,50000,,,,,,,ok,1.1.0
+val_00827|170279|0,UNKNOWN,unit_mismatch:count/currency,200,count,200,,$50 billion,currency,50000000000,,,ok,1.1.0
+val_01592|344160|1,UNKNOWN,unit_mismatch:count/currency,39,count,39,,$65b,currency,65000000000,,,ok,1.1.0
+val_00497|35223|1,UNKNOWN,no_shared_context,81 percent,percent,81,"(2021, 2021)",3 in 4,ratio,0.75,,,ok,1.1.0
+val_00353|115443|1,UNKNOWN,year_other,2020,year,2020,"(2020, 2020)",1993,year,1993,"(1993, 1993)",court death justice supreme,ok,1.1.0
+val_00899|237747|2,UNKNOWN,not_a_quantity:passage,10,count,10,,,,,,,ok,1.1.0
+val_02763|313422|1,UNKNOWN,not_a_quantity:passage,1977,year,1977,"(1977, 1977)",,,,,,ok,1.1.0
+val_01579|243280|0,UNKNOWN,not_a_quantity:passage,"35,500",count,35500,,,,,,,ok,1.1.0
+val_00304|367095|0,UNKNOWN,not_a_quantity:passage,2021,year,2021,"(2021, 2021)",,,,,,ok,1.1.0
+val_02224|38338|2,UNKNOWN,unit_mismatch:year/currency,1996,year,1996,"(1996, 1996)",2014 dollars,currency,2014,,,ok,1.1.0
+val_01860|361079|1,UNKNOWN,not_a_quantity:passage,"$250,000",currency,250000,,,,,,,ok,1.1.0
+val_02183|284747|0,UNKNOWN,unit_mismatch:year/count,1955,year,1955,"(1955, 1955)",9,count,9,"(2017, 2017)",,ok,1.1.0
+val_01077|299481|0,UNKNOWN,not_a_quantity:passage,2022,year,2022,"(2022, 2022)",,,,,,ok,1.1.0
+val_01672|326870|0,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_02835|4141|1,UNKNOWN,no_shared_context,14%,percent,14,,15 percent,percent,15,,,ok,1.1.0
+val_01815|233607|1,UNKNOWN,not_a_quantity:passage,2020,year,2020,"(2020, 2020)",,,,,,ok,1.1.0
+val_01314|428948|0,UNKNOWN,year_other,2021,year,2021,"(2021, 2021)",2015,year,2015,"(2015, 2015)",show,ok,1.1.0
+val_00286|157734|0,UNKNOWN,not_a_quantity:passage,$350 billion,currency,350000000000,,,,,,,ok,1.1.0
+val_01750|388187|0,UNKNOWN,unit_mismatch:year/count,2012,year,2012,"(2012, 2012)",2009,count,2009,"(2012, 2012)",,ok,1.1.0
+val_00073|265506|1,UNKNOWN,no_shared_context,20,count,20,,10,count,10,,,ok,1.1.0
+val_00684|391009|1,UNKNOWN,not_a_quantity:passage,7.8,count,7.8,,,,,,,ok,1.1.0
+val_02682|415033|1,UNKNOWN,not_a_quantity:passage,2010,year,2010,"(2010, 2010)",,,,,,ok,1.1.0
+val_00400|250462|1,UNKNOWN,not_a_quantity:passage,"4,444",count,4444,,,,,,,ok,1.1.0
+val_01868|409128|1,UNKNOWN,not_a_quantity:passage,2020,year,2020,"(2020, 2020)",,,,,,ok,1.1.0
+val_00470|278595|1,UNKNOWN,not_a_quantity:passage,2021,year,2021,"(2021, 2021)",,,,,,ok,1.1.0
+val_02532|277043|0,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_02251|139877|0,UNKNOWN,not_a_quantity:passage,600,count,600,,,,,,,ok,1.1.0
+val_01532|88993|1,UNKNOWN,not_a_quantity:passage,$800 million,currency,800000000,,,,,,,ok,1.1.0
+val_01173|210958|0,UNKNOWN,unit_mismatch:count/year,7,count,7,,2020,year,2020,"(2020, 2020)",,ok,1.1.0
+val_01831|160274|2,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_02610|135239|2,UNKNOWN,not_a_quantity:passage,2020,year,2020,"(2020, 2020)",,,,,,ok,1.1.0
+val_01409|213954|0,UNKNOWN,year_other,2006,year,2006,"(2006, 2006)",2002,year,2002,"(2002, 2002)",pawlenty,ok,1.1.0
+val_00615|30780|1,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_01949|357991|0,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_01738|429403|0,UNKNOWN,year_other,2021,year,2021,"(2021, 2021)",2023,year,2023,"(2023, 2023)",assembly election show,ok,1.1.0
+val_02776|285451|1,UNKNOWN,unit_mismatch:count/year,30,count,30,,1992,year,1992,"(1992, 1992)",,ok,1.1.0
+val_00413|32275|0,MATCH,same_year,1968,year,1968,"(1968, 1968)",1968,year,1968,"(1968, 1968)",assassination clinton hillary kennedy robert,ok,1.1.0
+val_01643|76917|0,MATCH,value_equal,"$200,000",currency,200000,,"$200,000",currency,200000,,china estimat forc furniture return white,ok,1.1.0
+val_01626|379390|2,UNKNOWN,not_a_quantity:passage,26,count,26,,,,,,,ok,1.1.0
+val_01874|272559|0,UNKNOWN,no_shared_context,"200,000",count,200000,,"526,100",count,526100,"(2019, 2019)",,ok,1.1.0
+val_00361|282133|1,UNKNOWN,no_shared_context,5 percent,percent,5,,25 percent,percent,25,,,ok,1.1.0
+val_00746|121118|1,UNKNOWN,year_other,2014,year,2014,"(2014, 2014)",2015,year,2015,"(2015, 2015)",,ok,1.1.0
+val_01122|198600|2,UNKNOWN,unit_mismatch:count/currency,500,count,500,,rs 500,currency,500,"(2016, 2016)",,ok,1.1.0
+val_00876|341440|0,UNKNOWN,not_a_quantity:passage,1977,year,1977,"(1977, 1977)",,,,,,ok,1.1.0
+val_02626|416311|0,CONFLICT,value_different,$500 billion,currency,500000000000,,$716 billion,currency,716000000000,,cut medicare obama president,ok,1.1.0
+val_01342|38121|1,UNKNOWN,not_a_quantity:passage,$27 billion,currency,27000000000,,,,,,,ok,1.1.0
+val_02958|342070|1,UNKNOWN,unit_mismatch:count/year,48,count,48,,2011,year,2011,"(2011, 2011)",,ok,1.1.0
+val_00344|233930|2,MATCH,same_year,2010,year,2010,"(2010, 2010)",2010,year,2010,"(2010, 2010)",lost revenue tax,ok,1.1.0
+val_02892|207499|2,UNKNOWN,value_gray,1 million,count,1000000,,"400,000",count,400000,"(2007, 2007)",job,ok,1.1.0
+val_02447|221406|0,UNKNOWN,value_gray,23 times,multiplier,23,,25 times,multiplier,25,,homicide kill likely,ok,1.1.0
+val_01878|355298|1,UNKNOWN,not_a_quantity:passage,2017,year,2017,"(2017, 2017)",,,,,,ok,1.1.0
+val_01254|108238|2,UNKNOWN,no_shared_context,3.6 billion,count,3600000000.0,,1,count,1,,,ok,1.1.0
+val_02656|286310|0,UNKNOWN,no_shared_context,$1.8 billion,currency,1800000000.0,,$2.6 billion,currency,2600000000.0,,,ok,1.1.0
+val_02114|296667|2,UNKNOWN,unit_mismatch:year/count,2022-23,year,"[2022,2023]","(2022, 2023)",9-12,count,"[9,12]",,,ok,1.1.0
+val_00791|40872|0,UNKNOWN,not_a_quantity:passage,130.468,count,130.468,,,,,,,ok,1.1.0
+val_00774|298247|0,UNKNOWN,unit_mismatch:count/percent,"275,000",count,275000,,35%,percent,35,"(2019, 2019)",,ok,1.1.0
+val_01326|196516|0,UNKNOWN,change_mismatch:None/up,$700 billion,currency,700000000000,,$250,currency,250,,reform,ok,1.1.0
+val_00905|429079|1,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_00054|240517|1,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
+val_00843|311434|0,UNKNOWN,not_a_quantity:passage,2017,year,2017,"(2017, 2017)",,,,,,ok,1.1.0
+val_02570|392267|1,UNKNOWN,not_a_quantity:passage,21,count,21,,,,,,,ok,1.1.0
+val_03019|85695|2,UNKNOWN,no_shared_context,$10 billion,currency,10000000000,,$46 billion,currency,46000000000,,,ok,1.1.0
+val_03012|321911|0,UNKNOWN,year_other,2012,year,2012,"(2012, 2012)",2012,year,2012,"(2012, 2012)",,ok,1.1.0
+val_01488|61022|1,UNKNOWN,not_a_quantity:both,,,,,,,,,,ok,1.1.0
