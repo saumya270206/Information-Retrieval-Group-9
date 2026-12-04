@@ -1,0 +1,92 @@
+{
+  "F0_vs_F3": {
+    "macroF1_A": 0.563006170328573,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.024483420627054997,
+    "ci95": [
+      -0.051666861500609285,
+      0.002401515981767411
+    ],
+    "half_width": 0.027034188741188347,
+    "p_A_not_better": 0.9625,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+  },
+  "F1_vs_F3": {
+    "macroF1_A": 0.5721427486240307,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.015346842331597332,
+    "ci95": [
+      -0.040865066947994896,
+      0.010538902881910924
+    ],
+    "half_width": 0.02570198491495291,
+    "p_A_not_better": 0.879,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+  },
+  "F2_vs_F3": {
+    "macroF1_A": 0.392904356939475,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.19458523401615302,
+    "ci95": [
+      -0.23341831208376654,
+      -0.1557770445576316
+    ],
+    "half_width": 0.038820633763067464,
+    "p_A_not_better": 1.0,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "B better"
+  },
+  "F4_vs_F3": {
+    "macroF1_A": 0.5534809831806652,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.03400860777496284,
+    "ci95": [
+      -0.06001641549319323,
+      -0.008736802884393912
+    ],
+    "half_width": 0.02563980630439966,
+    "p_A_not_better": 0.995,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "B better"
+  },
+  "F5_vs_F3": {
+    "macroF1_A": 0.5802937623879483,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.007195828567679752,
+    "ci95": [
+      -0.029159625684080467,
+      0.015297311378130809
+    ],
+    "half_width": 0.02222846853110564,
+    "p_A_not_better": 0.7331,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+  },
+  "F5n_vs_F3": {
+    "macroF1_A": 0.5660889923940801,
+    "macroF1_B": 0.587489590955628,
+    "diff_A_minus_B": -0.021400598561547968,
+    "ci95": [
+      -0.046004493568365265,
+      0.003161327619090912
+    ],
+    "half_width": 0.024582910593728087,
+    "p_A_not_better": 0.9562,
+    "n_resamples": 10000,
+    "n_claims": 1080,
+    "n_groups": 1066,
+    "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+  }
+}

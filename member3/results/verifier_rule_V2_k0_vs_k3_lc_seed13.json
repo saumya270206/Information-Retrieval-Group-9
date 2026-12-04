@@ -1,0 +1,22 @@
+{
+ "baseline": "V2_k0_lc",
+ "challenger": "V2_k3_lc",
+ "macroF1_V2_k0_lc": 0.5557241323541057,
+ "macroF1_V2_k3_lc": 0.5663578968388671,
+ "diff_challenger_minus_baseline": 0.010633764484761388,
+ "ci95": [
+  -0.02345543112173431,
+  0.044896359347071806
+ ],
+ "half_width": 0.03417589523440306,
+ "n_claims": 1419,
+ "n_groups": 1375,
+ "n_seeds": {
+  "V2_k0_lc": 1,
+  "V2_k3_lc": 1
+ },
+ "tied": true,
+ "selected": "V2_k0_lc",
+ "reason": "|V2_k3_lc-V2_k0_lc| = 0.0106 <= half-width 0.0342: tied, keep V2_k0_lc",
+ "rule": "paired-bootstrap (group-resampled, 10,000, 95%) half-width on train-holdout; within it -> keep baseline"
+}

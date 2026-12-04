@@ -1,0 +1,114 @@
+{
+  "verdict": "NOT CLEARLY BETTER than the baselines: inspect errors before adding rules (plan, Task 4)",
+  "bootstrap": {
+    "numeric_full_vs_majority": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.24491009065240008,
+      "diff_A_minus_B": 0.1699443460632076,
+      "ci95": [
+        0.1420754842233416,
+        0.1970710039110857
+      ],
+      "half_width": 0.027497759843872052,
+      "p_A_not_better": 0.0,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "A better"
+    },
+    "numeric_full_vs_B_overlap": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.3149186203445921,
+      "diff_A_minus_B": 0.09993581637101556,
+      "ci95": [
+        0.06675902381462177,
+        0.13273795427211443
+      ],
+      "half_width": 0.03298946522874633,
+      "p_A_not_better": 0.0,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "A better"
+    },
+    "numeric_full_vs_B_claim": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.4364014507172711,
+      "diff_A_minus_B": -0.021547014001663423,
+      "ci95": [
+        -0.04166344447854563,
+        -0.0013764957682216225
+      ],
+      "half_width": 0.020143474355162002,
+      "p_A_not_better": 0.9824,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "B better"
+    },
+    "numeric_full_vs_numeric_no_match": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.4193824540397262,
+      "diff_A_minus_B": -0.004528017324118505,
+      "ci95": [
+        -0.015915366391140873,
+        0.006944634935161304
+      ],
+      "half_width": 0.011430000663151089,
+      "p_A_not_better": 0.7778,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+    },
+    "numeric_full_vs_numeric_no_conflict": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.41561609084883017,
+      "diff_A_minus_B": -0.0007616541332224891,
+      "ci95": [
+        -0.012200071121785973,
+        0.011181921170640539
+      ],
+      "half_width": 0.011690996146213255,
+      "p_A_not_better": 0.5466,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+    },
+    "numeric_full_vs_numeric_no_time": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.4225919077455944,
+      "diff_A_minus_B": -0.007737471029986731,
+      "ci95": [
+        -0.018902476129606254,
+        0.003154709815819704
+      ],
+      "half_width": 0.01102859297271298,
+      "p_A_not_better": 0.9188,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+    },
+    "numeric_full_vs_numeric_no_error": {
+      "macroF1_A": 0.4148544367156077,
+      "macroF1_B": 0.41809412827265974,
+      "diff_A_minus_B": -0.00323969155705206,
+      "ci95": [
+        -0.013230016478400396,
+        0.00638238255017897
+      ],
+      "half_width": 0.009806199514289684,
+      "p_A_not_better": 0.7386,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "decision": "tied (CI includes 0 -> keep the simpler/earlier system)"
+    }
+  },
+  "fit": "train_fit",
+  "eval": "train_holdout",
+  "n_train_fit": 8516,
+  "n_holdout": 1419
+}

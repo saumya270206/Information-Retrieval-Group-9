@@ -1,0 +1,34 @@
+{
+ "model_dir": "checkpoints/v2l4",
+ "evidence": "v2l4_numdedup",
+ "top_k": 5,
+ "offsets": null,
+ "n_claims": 3084,
+ "claims_with_uppercase": 3065,
+ "macroF1_original": 0.5765119188915337,
+ "macroF1_lowercased_claims": 0.5632020634384983,
+ "delta_lower_minus_orig": -0.013309855453035424,
+ "ci95": [
+  -0.02389817966279123,
+  -0.0028706134783724256
+ ],
+ "half_width": 0.010513783092209402,
+ "predictions_changed": 257,
+ "bootstrap": {
+  "macroF1_A": 0.5632020634384983,
+  "macroF1_B": 0.5765119188915337,
+  "diff_A_minus_B": -0.013309855453035424,
+  "ci95": [
+   -0.02389817966279123,
+   -0.0028706134783724256
+  ],
+  "half_width": 0.010513783092209402,
+  "p_A_not_better": 0.9946,
+  "n_resamples": 10000,
+  "n_claims": 3084,
+  "n_groups": 3043,
+  "decision": "B better"
+ },
+ "decision_lowercase": false,
+ "reason": "lowercasing hurts macro-F1 by -0.0133 (CI excludes 0) -> keep original casing (lowercase=False)"
+}

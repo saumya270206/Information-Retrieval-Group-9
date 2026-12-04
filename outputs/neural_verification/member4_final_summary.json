@@ -1,0 +1,95 @@
+{
+  "role": "Member 4 - Neural Verification",
+  "dataset": "CheckThat! 2025 Task 3 QuanTemp",
+  "split": "train_holdout",
+  "holdout_claims": 1419,
+  "seed": 42,
+  "epochs": 1,
+  "experiments": [
+    {
+      "model": "V1",
+      "evidence_passages": 3,
+      "condition": "Evidence",
+      "macro_f1": 0.420974,
+      "accuracy": 0.642001
+    },
+    {
+      "model": "V1",
+      "evidence_passages": 0,
+      "condition": "Claim-only",
+      "macro_f1": 0.426164,
+      "accuracy": 0.639887
+    },
+    {
+      "model": "V2",
+      "evidence_passages": 3,
+      "condition": "Evidence",
+      "macro_f1": 0.53611,
+      "accuracy": 0.648344
+    },
+    {
+      "model": "V2",
+      "evidence_passages": 0,
+      "condition": "Claim-only",
+      "macro_f1": 0.520839,
+      "accuracy": 0.651163
+    },
+    {
+      "model": "V2",
+      "evidence_passages": 3,
+      "condition": "Shuffled evidence",
+      "macro_f1": 0.362412,
+      "accuracy": 0.601832,
+      "permutation": "Sattolo derangement",
+      "permutation_seed": 42
+    }
+  ],
+  "findings": [
+    "V2 significantly outperformed V1 under the prescribed paired-bootstrap selection rule.",
+    "V2 evidence achieved a higher observed macro-F1 than V2 claim-only, but the paired bootstrap confidence interval included zero.",
+    "The selection rule therefore treats V2 evidence and V2 claim-only as statistically tied and retains claim-only as the simpler system.",
+    "Shuffling evidence reduced V2 macro-F1 from 0.536110 to 0.362412, indicating sensitivity to evidence matching.",
+    "V1 did not benefit from adding evidence in this run."
+  ],
+  "limitations": [
+    "Single random seed (42).",
+    "One training epoch per experiment.",
+    "Results are from train_holdout, not the official test set.",
+    "Bootstrap comparisons use 10,000 group-level resamples but only one training seed.",
+    "Evidence shuffling is a diagnostic control, not proof of causal evidence use."
+  ],
+  "statistical_tests": {
+    "V1_vs_V2": {
+      "baseline": "V1",
+      "challenger": "V2",
+      "macro_f1_V1": 0.4209737316,
+      "macro_f1_V2": 0.5361102213,
+      "difference": 0.1151364896,
+      "ci95": [
+        0.0847783993,
+        0.1441290827
+      ],
+      "half_width": 0.0296753417,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "selected": "V2"
+    },
+    "V2_evidence_vs_claim_only": {
+      "baseline": "V2_claim_only",
+      "challenger": "V2_evidence",
+      "macro_f1_claim_only": 0.52083948,
+      "macro_f1_evidence": 0.5361102213,
+      "difference": 0.0152707413,
+      "ci95": [
+        -0.0191670194,
+        0.0482329556
+      ],
+      "half_width": 0.0336999875,
+      "n_resamples": 10000,
+      "n_claims": 1419,
+      "n_groups": 1375,
+      "selected": "V2_claim_only"
+    }
+  }
+}

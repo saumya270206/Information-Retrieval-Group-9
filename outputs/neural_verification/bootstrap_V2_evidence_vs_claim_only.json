@@ -1,0 +1,22 @@
+{
+ "baseline": "V2_claim_only",
+ "challenger": "V2_evidence",
+ "macroF1_V2_claim_only": 0.5208394800100465,
+ "macroF1_V2_evidence": 0.5361102212737417,
+ "diff_challenger_minus_baseline": 0.015270741263695209,
+ "ci95": [
+  -0.019167019406053656,
+  0.048232955649594705
+ ],
+ "half_width": 0.03369998752782418,
+ "n_claims": 1419,
+ "n_groups": 1375,
+ "n_seeds": {
+  "V2_claim_only": 1,
+  "V2_evidence": 1
+ },
+ "tied": true,
+ "selected": "V2_claim_only",
+ "reason": "|V2_evidence-V2_claim_only| = 0.0153 <= half-width 0.0337: tied, keep V2_claim_only",
+ "rule": "paired-bootstrap (group-resampled, 10,000, 95%) half-width on train-holdout; within it -> keep baseline"
+}
