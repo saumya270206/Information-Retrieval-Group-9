@@ -4,9 +4,9 @@
 | Name | Roll No. | Contribution |
 |---|---|---|
 | Saumya Singh | 24AI10006 | Built the baseline for the full pipeline and implemented its retrieval stack (corpus loader, BM25 + dense retrieval with RRF fusion, cross-encoder reranking, evidence files for train/dev/test), then improved retrieval with number-aware reranking, near-duplicate removal and a proxy MRR metric, and evaluated sub-question queries. |
-| Ishika Pajankar | 24AI10028 | |
-| Durva Daga | 24AI10025 | Built the numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; ran the Kaggle verifier training, the Dev-B and test evaluation, retrieval experiments R2/R3. After the system was frozen, ran a pre-registered post-freeze study (Section 3.3b): evidence-aware numerical fusion (evidence × numeric interactions, confidence gating, alignment-quality features, a-priori feature selection, LR vs LightGBM), calibration and ensembling (mean logits vs mean probabilities, seed stacking), alignment-aware evidence reranking judged on the 100-claim pool, and a claim-style error analysis that traces the dev-to-test drop to PolitiFact claim style. None of the variants beat F3, so F3 was kept. |
-| Abhishek Kumar | 24AI10007 | |
+| Ishika Pajankar | 24AI10028 | Evaluation and validation: claim/group IDs, leakage-controlled grouped splits, evaluation and paired group-bootstrap scripts, experiment registry, annotation guidelines and agreement, casing check, NLI features and the numeric-alignment audit. |
+| Durva Daga | 24AI10025 | Numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; Kaggle verifier training, Dev-B and test evaluation, retrieval experiments R2/R3; post-freeze study of numeric-aware fusion, calibration, evidence reranking and claim-style error analysis. |
+| Abhishek Kumar | 24AI10007 | Retrieval evaluation: evidence export and integrity checks, judged pools and metrics, retrieval experiments R1–R3 with bootstrap decisions, retrieval error analysis and the reproduction check. |
 | Prerona Majhi | 24AI10003 | Neural verification: DeBERTa V1/V2 comparison, claim-only ablation, evidence-shuffling control and paired group-bootstrap evaluation. |
 
 ## 1. Introduction
