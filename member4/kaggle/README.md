@@ -32,3 +32,19 @@ Logits are written for the whole official dev set (Dev-A and Dev-B), but fusion 
 - **V1 second seed:** V2 beat V1 by +0.115 macro-F1 on the holdout, against a bootstrap half-width of 0.030 (`member3/results/verifier_rule_k3.json`).
 - **k=1 / k=5 sweep.**
 - **Third seed for the evidence model.**
+
+## v2 improvement runs (`run_v2.sh`, about 3.5-4 T4 hours)
+Same setup as above (rebuild and re-upload the bundle first: `python member4/kaggle/make_bundle.py`), then run one cell:
+```bash
+!bash member4/kaggle/run_v2.sh all        # or one stage per session: diag, base, large
+```
+Download `/kaggle/working/neural_verification_v2_<stage>.zip` (each zip holds everything run so far) and unzip it into
+`outputs/neural_verification_v2/`.
+
+| Stage | Runs | Purpose |
+|---|---|---|
+| diag | current recipe (V2, lowercase), k=0 and k=3, seed 1; also scored on a test-styled copy of dev | how much the "Says"/quote style cue costs on test-like claims |
+| base | V2 + claim-style normalisation: holdout epoch selection, then k=3 x 2 seeds, k=0 x 3 seeds | removes the style cue |
+| large | DeBERTa-v3-large NLI (`V2L`, lr 1e-5, batch 4 x 8) + style normalisation, same schedule | capacity upgrade |
+
+If the large stage runs out of GPU memory, rerun it with `--max_len 320` added to the k=3 lines.

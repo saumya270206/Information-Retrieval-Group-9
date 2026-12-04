@@ -18,7 +18,7 @@ the Kaggle bundle does not contain english_test_gold_labels.json.
   python member4/src/m4_final_runs.py --mode select --model V2 --k 3 --seed 13 --epochs 2
   python member4/src/m4_final_runs.py --mode final  --model V2 --k 3 --seed 1 --epochs 1 --controls
 """
-import argparse, json, os, random, sys, time
+import argparse, json, os, random, re, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -37,9 +37,22 @@ import train_verifier as tv                                 # noqa: E402  (Membe
 from m3_common import load_claims, normalize_text           # noqa: E402
 
 LABELS, LABEL2ID = tv.LABELS, tv.LABEL2ID                   # [True, Conflicting, False]
+tv.MODELS["V2L"] = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"   # large NLI model (v2 runs)
+
+_SAYS = re.compile(r"^\W*says?\s*,?\s*(?:that\s+)?", re.I)
 
 
-def records_for(split, k, evid_dir, data_dir, lowercase, ids=None):
+def style_norm(claim):
+    """Claim-style normalisation (v2).  Train/dev claims carry PolitiFact house style that the test claims lack:
+    a leading 'Says ...' (train 9.9 %, dev 10.7 %, test 1.9 %) and double quotes (22 % / 22 % / 7 %), and 'Says'
+    claims are 38 % Conflicting in train vs 22 % otherwise.  Decided from the claim TEXT only (no test labels),
+    like the casing rule: remove double quotes and a leading 'says'/'say (that)'.  Applied to claims of every
+    split; passages are not touched."""
+    t = _SAYS.sub("", claim.replace('"', " ").strip())
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def records_for(split, k, evid_dir, data_dir, lowercase, ids=None, style=False):
     """Records in file order (optionally restricted to claim_ids).  label = -1 when the split has no labels."""
     claims = load_claims(data_dir, split)
     evid = json.load(open(os.path.join(evid_dir, f"{split}_rerank.json"), encoding="utf-8"))
@@ -50,7 +63,7 @@ def records_for(split, k, evid_dir, data_dir, lowercase, ids=None):
     for c in claims:
         if keep is not None and c["claim_id"] not in keep:
             continue
-        out.append({"claim_id": c["claim_id"], "claim": norm(c["claim"]),
+        out.append({"claim_id": c["claim_id"], "claim": style_norm(norm(c["claim"])) if style else norm(c["claim"]),
                     "passages": [norm(p["text"]) for p in evid[c["row_index"]][:k]] if k > 0 else [],
                     "label": LABEL2ID[c["label"]] if "label" in c else -1})
     return out
@@ -102,7 +115,7 @@ def macro(records, logits):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["select", "final"], required=True)
-    ap.add_argument("--model", choices=["V1", "V2"], default="V2")
+    ap.add_argument("--model", choices=["V1", "V2", "V2L"], default="V2")
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--epochs", type=int, default=1)
@@ -112,6 +125,9 @@ def main():
     ap.add_argument("--max_len", type=int, default=384)
     ap.add_argument("--lowercase", action="store_true")
     ap.add_argument("--controls", action="store_true", help="final mode: evidence-use controls on dev")
+    ap.add_argument("--style_norm", action="store_true", help="v2: claim-style normalisation for train/dev/test")
+    ap.add_argument("--styled_dev", action="store_true",
+                    help="final mode, diagnostic: also predict dev with style-normalised claims (test-like dev)")
     ap.add_argument("--data_dir", default="data")
     ap.add_argument("--evid_dir", default="data/retrieved")
     ap.add_argument("--split_dir", default="member3/splits")
@@ -125,13 +141,13 @@ def main():
     tv.set_seed(a.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device", device, torch.cuda.get_device_name(0) if device.type == "cuda" else "")
-    name = f"{a.mode}_{a.model}_k{a.k}_seed{a.seed}" + ("_lc" if a.lowercase else "")
+    name = f"{a.mode}_{a.model}_k{a.k}_seed{a.seed}" + ("_lc" if a.lowercase else "") + ("_sn" if a.style_norm else "")
     run_dir = os.path.join(a.out_dir, name)
     os.makedirs(run_dir, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(tv.MODELS[a.model])
     model = tv.initialize_model(tv.MODELS[a.model], device)
     ids = lambda f: pd.read_csv(os.path.join(a.split_dir, f)).claim_id.tolist()
-    rec = lambda split, idlist=None, k=a.k: records_for(split, k, a.evid_dir, a.data_dir, a.lowercase, idlist)[:a.limit]
+    rec = lambda split, idlist=None, k=a.k, style=a.style_norm:         records_for(split, k, a.evid_dir, a.data_dir, a.lowercase, idlist, style)[:a.limit]
     log = {"args": vars(a), "history": []}
 
     if a.mode == "select":
@@ -155,6 +171,12 @@ def main():
         write_logits(dev, lg, os.path.join(run_dir, "dev_logits.csv"))
         log["dev_a_macro_f1_raw"] = macro([r for r in dev if r["claim_id"] in set(ids("dev_a.csv"))],
                                           lg[[r["claim_id"] in set(ids("dev_a.csv")) for r in dev]])
+        if a.styled_dev and not a.style_norm:
+            sdev = rec("val", style=True)
+            slg = tv.predict(model, tok, sdev, a.k, a.max_len, 32, device)
+            write_logits(sdev, slg, os.path.join(run_dir, "dev_logits_styled.csv"))
+            in_a = [r["claim_id"] in set(ids("dev_a.csv")) for r in sdev]
+            log["dev_a_macro_f1_raw_styled"] = macro([r for r, m in zip(sdev, in_a) if m], slg[in_a])
         test = rec("test")
         write_logits(test, tv.predict(model, tok, test, a.k, a.max_len, 32, device),
                      os.path.join(run_dir, "test_logits.csv"))

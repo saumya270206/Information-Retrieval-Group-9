@@ -198,8 +198,8 @@ Test confusion matrices (rows = gold; columns = predicted True / False / Conflic
 | Conflicting | 208 / 289 / 167 | 154 / 268 / 242 |
 
 **What changed vs the baseline.**
-- **Overall:** +0.007 macro-F1. We cannot attach a CI to this, because the baseline's test predictions file was later
-  overwritten and only its scores survive.
+- **Overall:** +0.007 macro-F1. The baseline's test predictions are kept in `test_predictions.csv` (repository root);
+  the final system's are in `predictions/test_predictions.csv`.
 - **True and False improved.**
 - **Conflicting got worse.** The final system predicts Conflicting for only 11 % of test claims, against 25.5 % on Dev-B
   and 18 % in the test gold labels. The offsets were fitted on dev, where Conflicting is more frequent and easier to
