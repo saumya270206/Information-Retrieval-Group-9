@@ -1,34 +1,28 @@
 #!/usr/bin/env bash
-# v2 improvement runs (about 3.5-4 T4 hours in total).  Run from the unpacked bundle root on Kaggle:
-#   bash member4/kaggle/run_v2.sh [diag|base|large|all]        (default: all; stages can run in separate sessions)
-# Every run lowercases (test claims are lowercase).  _sn runs also apply claim-style normalisation (style_norm in
-# member4/src/m4_final_runs.py): decided from claim text only, never from test labels.
-#   diag  : current recipe (no style norm), 1 seed each, also scored on a test-styled copy of dev  (~20 min)
-#   base  : DeBERTa-v3-base NLI (V2)  + style norm: epoch selection on holdout, then final models   (~1 h)
-#   large : DeBERTa-v3-large NLI (V2L) + style norm: epoch selection on holdout, then final models  (~2.5 h)
+# v2 verifier runs, about 1h45 on one T4, ordered by importance.  Run from the unpacked bundle root on Kaggle:
+#   bash member4/kaggle/run_v2.sh
+# After EVERY run the outputs are zipped to /kaggle/working/neural_verification_v2.zip, so a session that stops early
+# still leaves everything finished so far.  Every run lowercases claims and passages (test claims are lowercase).
+# _sn runs also apply claim-style normalisation (style_norm in member4/src/m4_final_runs.py), decided from claim
+# text only, never from test labels.  Epochs are fixed at 2 (the holdout selection of the v1 runs chose 2 for both
+# base models); there is no time for a separate selection run in this budget.
 set -euo pipefail
-STAGE="${1:-all}"
 OUT=outputs/neural_verification_v2
-best() { python -c "import json;print(json.load(open('$OUT/$1/run_log.json'))['best_epoch'])"; }
-pack() { (cd "$OUT" && zip -qr "/kaggle/working/neural_verification_v2_$1.zip" . -x "*.safetensors") && echo "packed $1"; }
+W=/kaggle/working
+[ -d "$W" ] || W=.
+pack() { (cd "$OUT" && zip -qr "$W/neural_verification_v2.zip" . -x "*.safetensors") && echo "== packed after $1 ($(date +%H:%M))"; }
+F="python member4/src/m4_final_runs.py --mode final --out_dir $OUT --lowercase --epochs 2"
+LARGE="--model V2L --lr 1e-5 --batch_size 4 --accum 8 --style_norm"
 
-if [[ $STAGE == diag || $STAGE == all ]]; then
-  R="python member4/src/m4_final_runs.py --model V2 --out_dir $OUT --lowercase --styled_dev --epochs 2"
-  $R --mode final --k 0 --seed 1 --max_len 128
-  $R --mode final --k 3 --seed 1
-  pack diag
-fi
-
-run_family() {   # $1 = model, $2 = extra args (lr / batch)
-  local M=$1; shift
-  local R="python member4/src/m4_final_runs.py --model $M --out_dir $OUT --lowercase --style_norm $*"
-  $R --mode select --k 3 --seed 13 --epochs 2
-  $R --mode select --k 0 --seed 13 --epochs 2 --max_len 128
-  local E3 E0; E3=$(best select_${M}_k3_seed13_lc_sn); E0=$(best select_${M}_k0_seed13_lc_sn)
-  echo "$M best epochs: k3=$E3 k0=$E0"
-  for s in 1 2; do $R --mode final --k 3 --seed $s --epochs "$E3"; done
-  for s in 1 2 3; do $R --mode final --k 0 --seed $s --epochs "$E0" --max_len 128; done
-}
-
-if [[ $STAGE == base || $STAGE == all ]]; then run_family V2; pack base; fi
-if [[ $STAGE == large || $STAGE == all ]]; then run_family V2L --lr 1e-5 --batch_size 4 --accum 8; pack large; fi
+# 1-2) main candidate: DeBERTa-v3-large NLI + style normalisation, claim-only and evidence (k=3) models
+$F $LARGE --k 0 --seed 1 --max_len 128;   pack large_k0_s1
+$F $LARGE --k 3 --seed 1;                 pack large_k3_s1
+# 3) diagnostic: current recipe (base, no style norm), also scored on a test-styled copy of dev
+$F --model V2 --k 0 --seed 1 --max_len 128 --styled_dev;  pack diag_k0
+$F --model V2 --k 3 --seed 1 --styled_dev;                pack diag_k3
+# 4) ablation: base + style normalisation (separates the style fix from the model size)
+$F --model V2 --style_norm --k 0 --seed 1 --max_len 128;  pack base_sn_k0
+$F --model V2 --style_norm --k 3 --seed 1;                pack base_sn_k3
+# 5) if time is left: second seed of the large claim-only model
+$F $LARGE --k 0 --seed 2 --max_len 128;   pack large_k0_s2
+echo ALL_DONE
