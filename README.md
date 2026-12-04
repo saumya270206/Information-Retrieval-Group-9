@@ -5,7 +5,7 @@
 |---|---|---|
 | Saumya Singh | 24AI10006 | Built the baseline for the full pipeline and implemented its retrieval stack (corpus loader, BM25 + dense retrieval with RRF fusion, cross-encoder reranking, evidence files for train/dev/test), then improved retrieval with number-aware reranking, near-duplicate removal and a proxy MRR metric, and evaluated sub-question queries. |
 | Ishika Pajankar | 24AI10028 | |
-| Durva Daga | 24AI10025 | Built the numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; ran the Kaggle verifier training, the Dev-B and test evaluation, retrieval experiments R2/R3 and the human labelling; wrote the README. |
+| Durva Daga | 24AI10025 | Built the numerical reasoning module (quantity parser, claim–evidence alignment, features, tests) and the fusion layer; ran the Kaggle verifier training, the Dev-B and test evaluation, retrieval experiments R2/R3 |
 | Abhishek Kumar | 24AI10007 | |
 | Prerona Majhi | 24AI10003 | |
 
