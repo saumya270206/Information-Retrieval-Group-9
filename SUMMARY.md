@@ -68,3 +68,8 @@ python -m src.m2_report --metrics member2/pilot_100_r3/judged_metrics.json --inc
 * Error analysis: member2/deliverables/ERROR_ANALYSIS.md. 63 of 100 claims have no decisive passage in any judged top-5 (coverage limit). HYBRID vs RA: 29 vs 20 decisive passages only in one system, claims 11 vs 8. v2l4 vs RA: 3 vs 13, claims 2 vs 9.
 * Combined deliverables: member2/deliverables/retrieval_experiments.csv and retrieval_metrics.json (separate tables: pilot100, subset50, subset50_alt_labelling), built by src/m2_final_deliverables.py.
 * Not done: full-split retrieval reproduction re-run (Task 1), cache fingerprint in the manifest. Partial reproduction evidence only: MiniLM reproduces R-A on 50/50 claims and the R1 claim control reproduces it on 40/40.
+
+## Status update (Task 1 closed)
+* Reproduction re-run done on Kaggle GPU: all 18 retrieved files (train/val/test; bm25, hybrid, rerank, v2l4 variants) reproduce with 100% identical top-5 lists. Details: member2/repro_check.json.
+* Dense cache fingerprint recorded in the manifest (built fresh in that session; fp16 GPU encoding).
+* Member 2 plan items are all complete or documented as conditional and not triggered (snippet_date absent, R4 not triggered, no R-B files).
