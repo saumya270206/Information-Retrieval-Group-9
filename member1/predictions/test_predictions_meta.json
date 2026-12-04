@@ -1,0 +1,27 @@
+{
+  "config": "F3",
+  "inputs": [
+    "claim",
+    "evidence"
+  ],
+  "offsets": [
+    0.2,
+    0.6
+  ],
+  "sources": {
+    "claim": [
+      "outputs\\neural_verification_final\\final_V2_k0_seed1_lc\\test_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k0_seed2_lc\\test_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k0_seed3_lc\\test_logits.csv"
+    ],
+    "evidence": [
+      "outputs\\neural_verification_final\\final_V2_k3_seed1_lc\\test_logits.csv",
+      "outputs\\neural_verification_final\\final_V2_k3_seed2_lc\\test_logits.csv"
+    ]
+  },
+  "label_counts": {
+    "False": 2280,
+    "True": 970,
+    "Conflicting": 406
+  }
+}
