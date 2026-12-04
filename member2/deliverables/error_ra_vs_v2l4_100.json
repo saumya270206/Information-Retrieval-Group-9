@@ -1,0 +1,46 @@
+{
+ "ALL": {
+  "claims": 100,
+  "RA_only": 13,
+  "v2l4_only": 3,
+  "both": 54,
+  "RA_only_REFUTES": 4,
+  "v2l4_only_REFUTES": 1,
+  "claims_RA_finds_more": 9,
+  "claims_v2l4_finds_more": 2,
+  "claims_neither": 70
+ },
+ "True": {
+  "claims": 33,
+  "RA_only": 8,
+  "v2l4_only": 1,
+  "both": 18,
+  "RA_only_REFUTES": 1,
+  "v2l4_only_REFUTES": 0,
+  "claims_RA_finds_more": 5,
+  "claims_v2l4_finds_more": 1,
+  "claims_neither": 22
+ },
+ "False": {
+  "claims": 33,
+  "RA_only": 1,
+  "v2l4_only": 0,
+  "both": 19,
+  "RA_only_REFUTES": 1,
+  "v2l4_only_REFUTES": 0,
+  "claims_RA_finds_more": 1,
+  "claims_v2l4_finds_more": 0,
+  "claims_neither": 22
+ },
+ "Conflicting": {
+  "claims": 34,
+  "RA_only": 4,
+  "v2l4_only": 2,
+  "both": 17,
+  "RA_only_REFUTES": 2,
+  "v2l4_only_REFUTES": 1,
+  "claims_RA_finds_more": 3,
+  "claims_v2l4_finds_more": 1,
+  "claims_neither": 26
+ }
+}
